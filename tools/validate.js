@@ -8,7 +8,22 @@ const STR_EFFECTS = new Set(["item", "setJob", "focus", "orgRankName", "evolve",
 const REQ_KEYS = new Set(["parentGone", "parentDead", "free", "captiveKinds", ...STATS, ...BARS, "fame", "below", "flags", "anyFlags", "notFlags", "flagHint", "gender", "job", "jobRank", "jobRankMax", "guild", "guildRank", "guildRankMax", "party", "noParty", "allyTrait", "spouse", "children", "noChildren", "focus", "hint", "any", "fatherAlive", "motherAlive", "makerAlive", "form", "subtype", "notSubtypes", "cast", "castAlive", "noBand", "band", "bandMember", "minionOk", "minions", "bandLead", "partyMax", "origin"]);
 const STORY_EFFECTS = new Set(["castDie", "castJoin", "castLeave", "castBond", "joinBand", "leaveBand", "bandGone", "bandLead", "minionAdd", "minionLose", "minionRevolt", "minionLoyal", "memberBond", "memberDie", "memberLeave", "memberJoin", "foundBand"]);
 const EVENT_KEYS = new Set(["epoch", "variants", "cooldownYears", "path", "_file", "id", "races", "excludeRaces", "tags", "stages", "eras", "minAge", "maxAge", "once", "weight", "require", "text", "effects", "choices", "moment", "death", "focus", "result", "pack", "arc", "recall", "npcs", "jobChoices"]);
+REQ_KEYS.add("pastJob");
+REQ_KEYS.add("steadyJob");
+EFFECT_KEYS.add("marryMember");
+STR_EFFECTS.add("marryMember");
+EFFECT_KEYS.add("spouseDies");
+BOOL_EFFECTS.add("spouseDies");
+EVENT_KEYS.add("lifeChapter");
+EVENT_KEYS.add("after");
+EVENT_KEYS.add("contextText");
+EVENT_KEYS.add("uniqueVariants");
+EVENT_KEYS.add("trackSpouse");
+EVENT_KEYS.add("eraTransition");
+EVENT_KEYS.add("partnerRace");
+for (const key of ["notSeen", "era", "spouseRace", "trackedSpouse", "notBandMember"]) REQ_KEYS.add(key);
 const PLACEHOLDERS = new Set(["name", "race", "age", "origin", "stage", "pct", "cause", "ally", "allyJob", "partner", "child", "job", "rank", "guild", "spouse", "quest", "next", "father", "mother", "maker", "who", "rival", "mentor", "mentorPronoun", "friend", "party", "leader", "member", "minion", "place"]);
+PLACEHOLDERS.add("rememberedSpouse");
 
 function validate(data) {
   const errors = [];
@@ -84,6 +99,15 @@ function validate(data) {
       if (req.free) err(where, "không dùng free cùng captiveKinds");
     }
     for (const k of Object.keys(req)) if (!REQ_KEYS.has(k)) err(where, `require lạ "${k}"`);
+    if (req.origin && [].concat(req.origin).some(id => !data.origins.some(o => o.id === id))) {
+      // Older race packs retain chapters for retired birthplaces.
+      if (!String(where).includes("packs/")) err(where, "xuất thân không tồn tại");
+    }
+    if (req.pastJob != null && !data.jobs.some((job) => job.id === req.pastJob)) err(where, "pastJob cần ID nghề tồn tại");
+    if (req.notSeen != null && (!Array.isArray(req.notSeen) || req.notSeen.some(id => !eventIds.has(id)))) err(where, "notSeen cần ID sự kiện tồn tại");
+    if (req.era != null && [].concat(req.era).some(id => !eraIds.has(id))) err(where, "era cần ID thời đại tồn tại");
+    if (req.spouseRace != null && !raceIds.has(req.spouseRace)) err(where, "spouseRace cần ID tộc tồn tại");
+    if (req.trackedSpouse != null && !["living", "bereaved", "absent"].includes(req.trackedSpouse)) err(where, "trackedSpouse cần living, bereaved hoặc absent");
     if (req.notSubtypes !== undefined) {
       if (!Array.isArray(req.notSubtypes)) err(where, "notSubtypes phải là mảng");
       else for (const id of req.notSubtypes)
@@ -98,6 +122,7 @@ function validate(data) {
     if (!o) return err(where, "thiếu kết quả");
     if (o.text != null) checkText(where, o.text);
     if (o.death != null) checkText(where + " death", o.death);
+    if (o.epilogue != null) checkText(where + " epilogue", o.epilogue);
     checkEffects(where, o.effects);
   };
 
@@ -114,6 +139,7 @@ function validate(data) {
   };
 
   const ids = new Set();
+  const eventIds = new Set(data.events.map((e) => e.id));
   for (const e of data.events) {
     const w = `events/${e._file} [${e.id}]`;
     for (const k of Object.keys(e)) if (!EVENT_KEYS.has(k)) err(w, `trường lạ "${k}"`);
@@ -138,6 +164,26 @@ function validate(data) {
     checkText(w, e.text);
     if (e.cooldownYears!=null && (!Number.isFinite(e.cooldownYears)||e.cooldownYears<0)) err(w,"cooldownYears cần số năm không âm");
     if (e.epoch!=null && typeof e.epoch!=="boolean") err(w,"epoch cần boolean");
+    if (e.lifeChapter != null && (e.lifeChapter !== true || !e.choices || (e.once === false && !e.eraTransition) || e.arc || e.path || e.epoch)) {
+      err(w, "lifeChapter cần lựa chọn và lịch riêng");
+    }
+    if (e.eraTransition != null && (e.eraTransition !== true || !e.lifeChapter || e.once !== false || e.eras?.length !== 1)) err(w, "eraTransition cần một thời đại và phải lặp được ở lần chuyển sau");
+    if (e.trackSpouse != null && (e.trackSpouse !== true || !e.lifeChapter || e.require?.spouse !== true)) err(w, "trackSpouse cần chương có bạn đời");
+    if (e.partnerRace != null && (!raceIds.has(e.partnerRace) || e.require?.spouse !== false)) err(w, "partnerRace cần tộc hợp lệ và nhân vật chưa có bạn đời");
+    if (e.after != null && (!e.lifeChapter || e.after.id === e.id || !eventIds.has(e.after.id) || !Number.isFinite(e.after.years) || e.after.years <= 0)) {
+      err(w, "after cần ID chương đi trước cùng khoảng cách năm dương");
+    }
+    if (e.uniqueVariants != null && (e.uniqueVariants !== true || e.once !== false || !e.variants?.length)) {
+      err(w, "uniqueVariants cần sự kiện lặp có variants");
+    }
+    if (e.contextText != null) {
+      if (!Array.isArray(e.contextText) || !e.contextText.length || e.variants) err(w, "contextText cần danh sách lời dẫn có điều kiện riêng");
+      else for (const line of e.contextText) {
+        if (!line?.require || !Object.keys(line.require).length) err(w, "lời dẫn cần require");
+        checkText(w + " contextText", line?.text);
+        checkReq(w + " contextText", line?.require);
+      }
+    }
     if (e.variants!=null) { if (!Array.isArray(e.variants)||!e.variants.length) err(w,"variants cần các đoạn kể");else for(const t of e.variants)checkText(w+" variant",t); }
     checkEffects(w, e.effects);
     checkReq(w, e.require);
@@ -277,6 +323,7 @@ function validate(data) {
     if (!["old", "health", "violent"].includes(d.kind)) err(w, `kind phải là old/health/violent`);
     checkRaces(w, d.races);
     checkText(w, d.text);
+    checkReq(w, d.require);
   }
   for (const kind of ["old", "health", "violent"])
     if (!data.deaths.some((d) => d.kind === kind && (!d.races || !d.races.length))) err("deaths.json", `cần một cái chết chung loại ${kind}`);

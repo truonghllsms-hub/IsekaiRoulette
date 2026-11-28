@@ -1,0 +1,633 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_dragon_river_start",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "minAge": 500,
+      "require": {
+        "free": true
+      },
+      "text": "Dưới chân núi, người đắp đê tên Halla đem lên một thanh đo nước. Cả làng muốn bạn giữ băng đầu nguồn qua mùa khô. Halla đặt thêm một chiếc đục cạnh thanh gỗ, hỏi liệu dân làng có được tự sửa dòng nếu đời sau nước đổi.",
+      "choices": [
+        {
+          "label": "Giữ nước bằng giao ước, nhận quyền mở dòng",
+          "text": "Bạn đặt móng vuốt lên thanh gỗ. Halla khắc điều khoản và mang nó xuống dựng ở bến.",
+          "effects": {
+            "epochChange": {
+              "domain": 4
+            },
+            "flags": [
+              "life_dragon_river_oath"
+            ]
+          },
+          "moment": "Nhận quyền mở dòng theo giao ước"
+        },
+        {
+          "label": "Dạy Halla đo và xẻ một lối tràn cho làng tự giữ",
+          "text": "Halla thử lại cách đo cho đến khi người đứng dưới bến cũng đọc được vạch.",
+          "effects": {
+            "epochChange": {
+              "insight": 4
+            },
+            "flags": [
+              "life_dragon_river_teach"
+            ]
+          },
+          "moment": "Truyền cách đọc nước cho người giữ đê"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Halla",
+          "race": "Human",
+          "position": "người đắp đê"
+        }
+      ]
+    },
+    {
+      "id": "life_dragon_river_oath_return",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_dragon_river_start",
+        "years": 110
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_dragon_river_oath"
+        ]
+      },
+      "text": "Cháu của Halla đem thanh gỗ lên. Đê làng bên đã khô, trong khi làng giữ giao ước vẫn đủ nước. Hậu duệ Halla xin mở nước cho cả hai bờ.",
+      "choices": [
+        {
+          "label": "Mở một lượt có hạn cho làng bên",
+          "text": "Hai làng cử người cùng đo nước. Tên làng thứ hai được viết bằng than bên dưới vết khắc cũ.",
+          "effects": {
+            "epochChange": {
+              "legacy": 3
+            }
+          }
+        },
+        {
+          "label": "Giữ phần như giao ước, cấp nước cứu hạn theo từng mùa",
+          "text": "Giếng làng bên đầy thêm một mùa. Khi người canh giếng lên cảm ơn, họ cũng hỏi sang năm phải xin ai.",
+          "effects": {
+            "epochChange": {
+              "domain": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_dragon_river_oath_end",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_dragon_river_oath_return",
+        "years": 160
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_dragon_river_oath"
+        ]
+      },
+      "text": "Một người không còn cùng họ với Halla mang thanh gỗ đã mục tới. Hạ lưu đổi dòng, và những làng mới muốn có quyền sửa thỏa thuận mà tổ tiên họ chưa từng được ký.",
+      "choices": [
+        {
+          "label": "Mài dấu móng vuốt, giao quyền mở dòng cho cả hai bờ",
+          "text": "Mỗi bờ mang về một bản sao. Bản gốc được để mục bên bến nơi nó đã đứng qua mấy đời.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5,
+              "domain": -3
+            }
+          },
+          "moment": "Trao quyền mở dòng cho người sống ven sông",
+          "epilogue": "Người ven sông còn đo nước theo vạch của Halla. Ngày mở dòng do chính họ định."
+        },
+        {
+          "label": "Khắc lại giao ước có ghế cho mọi làng ven sông",
+          "text": "Bạn giữ cửa nguồn, nhưng lần mở đầu tiên chờ đủ người đại diện có mặt.",
+          "effects": {
+            "epochChange": {
+              "domain": 4,
+              "legacy": 2
+            }
+          },
+          "moment": "Viết lại giao ước cho cả hai bờ",
+          "epilogue": "Sau nhiều đời, giao ước giữ nước có thêm chỗ cho những người chưa kịp sinh khi nó ra đời."
+        }
+      ]
+    },
+    {
+      "id": "life_dragon_river_teach_return",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_dragon_river_start",
+        "years": 110
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_dragon_river_teach"
+        ]
+      },
+      "text": "Cháu của Halla mang về một thước khác. Đời con của Halla dùng phép đo cũ để dựng thêm đê, chặn mất lối tràn. Họ xin bạn nói trước cả làng rằng người truyền phép đã sai ở đâu.",
+      "choices": [
+        {
+          "label": "Chỉ đúng chỗ phép đo cũ bỏ sót",
+          "text": "Hai thế hệ đứng đối diện trên đê, đo lại một đoạn mà ai cũng tưởng mình thuộc.",
+          "effects": {
+            "epochChange": {
+              "insight": 4
+            }
+          }
+        },
+        {
+          "label": "Để người hạ lưu ghi cách đo của họ cạnh thước cũ",
+          "text": "Lần đầu tiên, trong sổ làng có cả mực nước ở phía đê mà làng không nhìn thấy.",
+          "effects": {
+            "epochChange": {
+              "legacy": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_dragon_river_teach_end",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_dragon_river_teach_return",
+        "years": 160
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_dragon_river_teach"
+        ]
+      },
+      "text": "Thế hệ sau dựng tượng Halla ở bến và mời bạn đặt tên cho cách giữ nước mới. Một người trẻ giấu dưới tay áo bản vẽ có nét gạch bỏ phương án của chính bạn.",
+      "choices": [
+        {
+          "label": "Yêu cầu khắc cả phần sửa của người trẻ lên bia",
+          "text": "Họ đặt bản vẽ mới ở tầm mắt, cạnh tên Halla. Mùa nước sau, người đứng bến lấy thước ra kiểm lại.",
+          "effects": {
+            "epochChange": {
+              "insight": 5
+            }
+          },
+          "moment": "Cho khắc phần sửa cạnh tên người sáng lập",
+          "epilogue": "Bia bến còn tên Halla và cả những chỗ người đến sau sửa lại."
+        },
+        {
+          "label": "Đổi tiền dựng tượng lấy các cọc đo dọc hạ lưu",
+          "text": "Bến mất bức tượng dự kiến. Những nhà ở xa lần đầu biết cùng lúc nước đang dâng tới đâu.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5
+            }
+          },
+          "moment": "Đổi tượng lấy cọc đo cho các làng",
+          "epilogue": "Tên bạn vắng trên bến. Dọc hạ lưu, những vạch đo vẫn báo cho người ta ngày cần rời nhà."
+        }
+      ]
+    },
+    {
+      "id": "life_vampire_bell_start",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "minAge": 250,
+      "require": {
+        "free": true
+      },
+      "text": "Bà coi tháp chuông tên Elspeth xin bạn bảo hộ khu phố khi cổng thành đóng về đêm. Bà đánh dấu hai lời đề nghị trên tờ giao ước: mỗi đời cử người hiến máu, hoặc nuôi một mạng lưới người gác lối cho bạn.",
+      "choices": [
+        {
+          "label": "Chấp nhận hiến máu với điều kiện người hiến tự nguyện",
+          "text": "Elspeth ghi riêng một dòng cho người đổi ý. Bà giữ chìa khóa sổ ở tháp chuông.",
+          "effects": {
+            "epochChange": {
+              "domain": 3
+            },
+            "flags": [
+              "life_vampire_bell_blood"
+            ]
+          },
+          "moment": "Ký khế ước với người giữ chuông"
+        },
+        {
+          "label": "Nhận mạng lưới người gác, trả công bằng việc bảo vệ lối qua đêm",
+          "text": "Elspeth đưa cho mỗi ca một còi đất. Còi chỉ thổi khi có người phải rời phố gấp.",
+          "effects": {
+            "epochChange": {
+              "insight": 3
+            },
+            "flags": [
+              "life_vampire_bell_watch"
+            ]
+          },
+          "moment": "Lập ca gác lối qua đêm cùng Elspeth"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Elspeth",
+          "race": "Human",
+          "position": "người giữ tháp chuông"
+        }
+      ]
+    },
+    {
+      "id": "life_vampire_bell_blood_return",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_vampire_bell_start",
+        "years": 100
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_vampire_bell_blood"
+        ]
+      },
+      "text": "Cháu của Elspeth mang tới danh sách dài. Các gia đình giàu đã trả tiền để người cùng khổ hiến thay họ. Người giữ chuông hỏi chữ ký đời trước có còn đủ để buộc cả phố trả phần máu ấy.",
+      "choices": [
+        {
+          "label": "Công bố bản gốc và cho người hiến rút tên ngay",
+          "text": "Vài cái tên biến mất trước hồi chuông tối. Người giữ tháp treo sổ mở cạnh cửa.",
+          "effects": {
+            "epochChange": {
+              "legacy": 3
+            }
+          }
+        },
+        {
+          "label": "Giới hạn mỗi nhà một lượt tự nguyện mỗi năm",
+          "text": "Sổ dày bớt một nửa. Lần thiếu người đầu tiên, gia đình trả tiền phải tự đứng ra nói chuyện.",
+          "effects": {
+            "epochChange": {
+              "domain": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_vampire_bell_blood_end",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_vampire_bell_blood_return",
+        "years": 150
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_vampire_bell_blood"
+        ]
+      },
+      "text": "Sổ đã đi qua bốn người giữ tháp. Người giữ hiện nay hạ chuông xuống sàn và xin xóa luôn nghĩa vụ cũ. Trong phố có người sợ mất sự bảo hộ khi tiếng chuông thôi vang.",
+      "choices": [
+        {
+          "label": "Xóa nghĩa vụ máu, giữ lời bảo hộ đến khi phố tự bố trí người gác",
+          "text": "Bạn ký dưới chữ cuối của Elspeth. Người giữ tháp treo sổ bên chuông, mở ở trang có ngày bàn giao.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5,
+              "domain": -3
+            }
+          },
+          "moment": "Xóa khoản máu đã ràng buộc khu phố",
+          "epilogue": "Cuốn sổ tháp chuông khép lại ở dòng xóa nghĩa vụ. Tiếng chuông về sau gọi người gác."
+        },
+        {
+          "label": "Chỉ giữ lời hẹn với từng người tự nguyện, có quyền đổi ý",
+          "text": "Người giữ tháp xé tờ kê theo họ. Sổ mới để một dòng trống cạnh từng tên, chờ chính người ấy muốn viết gì.",
+          "effects": {
+            "epochChange": {
+              "legacy": 3,
+              "domain": 2
+            }
+          },
+          "moment": "Đổi khế ước máu thành lời hẹn cá nhân",
+          "epilogue": "Người tới tháp tự viết tên. Họ cũng tự tay xóa tên mình nếu muốn."
+        }
+      ]
+    },
+    {
+      "id": "life_vampire_bell_watch_return",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_vampire_bell_start",
+        "years": 100
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_vampire_bell_watch"
+        ]
+      },
+      "text": "Hậu duệ của Elspeth mang tới một còi đất đã vỡ. Nhóm người gác bắt đầu thu tiền người tha hương qua cổng. Người giữ tháp muốn mở một lối miễn phí mà họ vẫn đủ tiền thay ca.",
+      "choices": [
+        {
+          "label": "Dành phí từ xe hàng để nuôi người gác lối đi bộ",
+          "text": "Xe đẩy có sổ riêng. Người đi bộ qua cửa hẹp, nơi người gác chỉ hỏi có ai cần chờ cùng.",
+          "effects": {
+            "epochChange": {
+              "legacy": 3
+            }
+          }
+        },
+        {
+          "label": "Cắt tiền ca để trả lối qua đêm từ phần mình",
+          "text": "Người gác đề nghị chia ca để khoản góp ít hơn. Đêm đầu có người ở khu phố khác tới học việc.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_vampire_bell_watch_end",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_vampire_bell_watch_return",
+        "years": 150
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_vampire_bell_watch"
+        ]
+      },
+      "text": "Cổng thành đã có bản lề mới và mở tới gần sáng. Chắt của một người gác cũ còn giữ chiếc còi đất lành cuối cùng. Người ấy hỏi sẽ trao nó cho ai khi lượt gác ban đầu kết thúc.",
+      "choices": [
+        {
+          "label": "Trao còi cho người trực đường trong phố, kể cả người mới đến",
+          "text": "Chiếc còi trở thành vật chuyền tay theo ca đêm. Người nhận ghi tên bằng phấn để người ca sau biết tìm ai.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5
+            }
+          },
+          "moment": "Trao còi cho người trực đêm của khu phố",
+          "epilogue": "Chiếc còi đất đi từ tay người này sang người khác, bằng đúng lối bạn từng bảo hộ."
+        },
+        {
+          "label": "Treo còi dưới chuông cùng danh sách người đã giữ lối",
+          "text": "Người giữ tháp đọc vài cái tên đã mất khỏi sổ cũ. Một người qua đường nhận ra tên bà mình.",
+          "effects": {
+            "epochChange": {
+              "insight": 4
+            }
+          },
+          "moment": "Giữ tên những người từng trực cổng đêm",
+          "epilogue": "Người qua cổng nghe kể rằng bà mình từng giữ lối cho người lạ qua đêm."
+        }
+      ]
+    },
+    {
+      "id": "life_hd_seal_start",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "minAge": 2000,
+      "require": {
+        "free": true
+      },
+      "text": "Người coi ấn cửa ngục tên Hadran đem bạn một chìa khóa gỉ. Ở bên kia cửa là những nhà thợ vẫn dùng lò qua lúc Vực Thẳm trở trời. Hadran xin bạn giữ cửa mở với khế ước đời đời, hoặc cho họ học cách tự truyền ấn qua các thế hệ.",
+      "choices": [
+        {
+          "label": "Ấn định quyền qua cửa bằng một khế ước dài hạn",
+          "text": "Hadran đúc dấu đầu tiên và giữ một nửa dưới nền xưởng. Bạn giữ nửa còn lại.",
+          "effects": {
+            "epochChange": {
+              "domain": 4
+            },
+            "flags": [
+              "life_hd_seal_bind"
+            ]
+          },
+          "moment": "Đóng dấu quyền qua cửa cho các nhà thợ"
+        },
+        {
+          "label": "Dạy Hadran cách truyền ấn cho người giữ cửa kế nhiệm",
+          "text": "Hadran tập hai lần rồi tháo bảng tên mình khỏi chốt cửa, chừa chỗ cho tên người học sau.",
+          "effects": {
+            "epochChange": {
+              "insight": 4
+            },
+            "flags": [
+              "life_hd_seal_teach"
+            ]
+          },
+          "moment": "Dạy người giữ cửa cách truyền ấn"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Hadran",
+          "race": "Human",
+          "position": "người coi ấn"
+        }
+      ]
+    },
+    {
+      "id": "life_hd_seal_bind_return",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_hd_seal_start",
+        "years": 120
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_hd_seal_bind"
+        ]
+      },
+      "text": "Hậu duệ Hadran mang dấu lên. Các nhà thợ đã đổi nghề nhưng người kiểm cửa vẫn bắt con cháu trả công theo nghề của người ký đầu tiên. Hậu duệ Hadran xin đổi tên người có quyền qua cửa.",
+      "choices": [
+        {
+          "label": "Đòi người kiểm cửa xét từng nhà đang sống",
+          "text": "Nửa dấu của Hadran được dùng lần đầu với một tên mới. Bản sao được gửi tới cả nhà đã dọn xưởng.",
+          "effects": {
+            "epochChange": {
+              "legacy": 4
+            }
+          }
+        },
+        {
+          "label": "Cho phép các nhà thợ thay phần công bằng góp việc giữ cửa",
+          "text": "Người giữ cửa phải đứng công khai chờ những ai muốn đổi cách góp công.",
+          "effects": {
+            "epochChange": {
+              "domain": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_hd_seal_bind_end",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_hd_seal_bind_return",
+        "years": 170
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_hd_seal_bind"
+        ]
+      },
+      "text": "Con cháu đời sau đặt nửa dấu vào tay bạn. Họ muốn giữ cửa thông suốt cho nhà mới mà chưa ai từng biết tên Hadran.",
+      "choices": [
+        {
+          "label": "Ghép hai nửa rồi hủy dấu độc quyền",
+          "text": "Những người qua cửa thống nhất đánh dấu ca bảo trì trên chính mặt cửa.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5,
+              "domain": -3
+            }
+          },
+          "moment": "Xóa độc quyền trên ấn mở cửa",
+          "epilogue": "Cửa còn mở vào ngày Vực Thẳm trở trời. Hai nửa dấu cũ đã được nung chung thành bản lề."
+        },
+        {
+          "label": "Khắc quyền gia nhập cho nhà mới vào mặt sau dấu",
+          "text": "Nhà đầu tiên không có tên trong sổ cũ được dạy cách chạm dấu.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 3
+            }
+          },
+          "moment": "Mở quyền đóng dấu cho cả nhà đến sau",
+          "epilogue": "Mặt sau con dấu có một dòng dành cho những người Hadran chưa từng gặp."
+        }
+      ]
+    },
+    {
+      "id": "life_hd_seal_teach_return",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_hd_seal_start",
+        "years": 120
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_hd_seal_teach"
+        ]
+      },
+      "text": "Người học của cháu Hadran đem tới hai bản dấu khác nhau. Một bản bị khóa bởi tên dòng họ. Người đứng ngoài chỉ biết bản còn lại, thứ vẫn mở được cửa khi lò tắt.",
+      "choices": [
+        {
+          "label": "Cho cả hai phía tự thử ấn trước người làm chứng",
+          "text": "Dấu mang tên dòng họ chỉ sáng khi người trong họ cầm. Phía còn lại đặt bản dấu chung lên mặt bàn.",
+          "effects": {
+            "epochChange": {
+              "insight": 3
+            }
+          }
+        },
+        {
+          "label": "Trao ngay quyền giữ bản chung cho người thường trực lò cuối",
+          "text": "Ca đêm tự ghi sổ truyền tay. Lần mở cửa sau có đủ người đứng làm chứng.",
+          "effects": {
+            "epochChange": {
+              "legacy": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_hd_seal_teach_end",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_hd_seal_teach_return",
+        "years": 170
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_hd_seal_teach"
+        ]
+      },
+      "text": "Qua mấy đời, cửa ngục không còn dẫn riêng tới lò. Bên kia có nhà, nơi trú bão và một xưởng khác treo bảng dạy người đọc dấu. Hai người giữ cửa đề nghị bạn chọn nơi cất bản ấn mẫu.",
+      "choices": [
+        {
+          "label": "Để bản mẫu trong xưởng dạy người mới",
+          "text": "Tấm biển mang tên người đầu tiên từng tìm thấy lỗi trên ấn, chừa khoảng trống cho người khác.",
+          "effects": {
+            "epochChange": {
+              "insight": 5
+            }
+          },
+          "moment": "Đưa bản ấn mẫu vào xưởng học",
+          "epilogue": "Người học đầu tiên mở cửa bằng dấu của mình. Bản ấn cũ nằm ngay cạnh bàn tập."
+        },
+        {
+          "label": "Chẻ bản mẫu để mỗi phía cửa giữ một nửa",
+          "text": "Hai bên chạm dấu lên cùng tờ giấy để mở cửa khi có người xin trú bão.",
+          "effects": {
+            "epochChange": {
+              "legacy": 5
+            }
+          },
+          "moment": "Giao ấn mở cửa cho hai phía cùng giữ",
+          "epilogue": "Khi cửa mở cho người trú bão, cả hai phía đều để lại dấu tay."
+        }
+      ]
+    }
+  ]
+}

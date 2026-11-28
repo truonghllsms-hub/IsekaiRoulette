@@ -1,0 +1,215 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_arena_rest_start",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "minAge": 18,
+      "focus": [
+        "rest"
+      ],
+      "require": {
+        "free": true,
+        "any": [
+          {
+            "job": "human_gladiator"
+          },
+          {
+            "pastJob": "human_gladiator"
+          },
+          {
+            "job": "bm_gladiator"
+          },
+          {
+            "pastJob": "bm_gladiator"
+          }
+        ]
+      },
+      "text": "Sera, người từng thay băng cho bạn ở Huyết Sa, nhận ra cách bạn kê bên giường một bát nước với cuộn vải. Cô mang đến hai thứ: chìa khóa một phòng bỏ trống sau chợ và một mảnh giấy từ võ sĩ trẻ muốn rời sàn đấu.",
+      "choices": [
+        {
+          "label": "Cùng Sera mở phòng chữa thương",
+          "text": "Bệnh nhân đầu tiên tới trước khi treo biển. Sera chỉ cho bạn cách đỡ vai người ấy khi họ ngồi xuống.",
+          "effects": {
+            "wealth": -4,
+            "joy": 3,
+            "flags": [
+              "life_arena_rest_clinic"
+            ]
+          },
+          "moment": "Cùng Sera mở phòng chữa thương"
+        },
+        {
+          "label": "Hẹn gặp võ sĩ trẻ và hỏi người ấy muốn đi đâu",
+          "text": "Võ sĩ trẻ tên Arden chỉ xin được tự chọn chỗ ngủ đêm đầu tiên. Sera trải bản đồ quanh chợ trên nền gạch.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_arena_rest_exit"
+            ]
+          },
+          "moment": "Giúp Arden tìm một đường rời Huyết Sa"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Sera",
+          "race": "Human",
+          "position": "người chữa thương ở Huyết Sa"
+        }
+      ]
+    },
+    {
+      "id": "life_arena_rest_clinic_return",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_arena_rest_start",
+        "years": 2
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_arena_rest_clinic"
+        ]
+      },
+      "text": "Chủ đấu trường đề nghị trả tiền thuê phòng, đổi lấy giường dành riêng cho võ sĩ còn hợp đồng. Sera đưa mắt về phía người bán bánh đang ngồi chờ.",
+      "choices": [
+        {
+          "label": "Nhờ dân chợ góp tiền, xếp người theo mức độ thương tích",
+          "text": "Người bán bánh để lại một ổ mỗi sáng. Mấy chủ sạp gom tiền mua thêm vải sạch.",
+          "effects": {
+            "fame": 3
+          }
+        },
+        {
+          "label": "Nhận tiền mua thuốc, tự để riêng một giường cho người ngoài",
+          "text": "Sera kiểm thuốc cuối mỗi buổi. Bạn mở thêm một cửa hẹp cho người ngại đi qua mặt quản sàn.",
+          "effects": {
+            "wealth": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_arena_rest_clinic_end",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_arena_rest_clinic_return",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_arena_rest_clinic"
+        ]
+      },
+      "text": "Sera đặt cuộn băng đã mòn lõi lên bàn. Một võ sĩ từng nằm đây xin ở lại học chăm người bị thương. Võ sĩ ấy còn biết mở cửa hậu khi người tới sợ bị nhận ra.",
+      "choices": [
+        {
+          "label": "Trao chìa khóa phòng cho người học việc",
+          "text": "Bạn đứng bên khi người học việc thay băng lần đầu. Sera giao sổ khám vào cuối buổi.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Truyền lại chìa khóa phòng chữa thương",
+          "epilogue": "Võ sĩ cuối cùng bạn dẫn ra khỏi sàn đấu đã cầm chìa khóa phòng chữa thương."
+        },
+        {
+          "label": "Cùng Sera mang thuốc tới người không thể đi lại",
+          "text": "Người học việc trông phòng ban ngày. Bạn và Sera lên đường với chiếc túi vải vá nhiều lần.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Đưa thuốc ra ngoài những bức tường Huyết Sa",
+          "epilogue": "Túi thuốc của hai người đi qua những con ngõ nơi tiếng reo Huyết Sa chỉ còn vọng mờ."
+        }
+      ]
+    },
+    {
+      "id": "life_arena_rest_exit_return",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_arena_rest_start",
+        "years": 2
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_arena_rest_exit"
+        ]
+      },
+      "text": "Arden đã ra ngoài. Người quản sàn gửi tới một bản đối chiếu ghi món nợ đào tạo. Sera giữ biên nhận về những buổi đấu Arden đã lên sàn.",
+      "choices": [
+        {
+          "label": "Cùng Arden đối chiếu từng khoản trước người làm chứng",
+          "text": "Arden tự đọc từng buổi đấu thành tiếng. Một người từng mua vé bước lên nhận ra ngày ghi trong biên nhận.",
+          "effects": {
+            "fame": 3
+          }
+        },
+        {
+          "label": "Góp tiền dàn xếp để Arden tự chọn việc ngay",
+          "text": "Arden nhận tờ giấy xác nhận, gấp lại rồi đưa Sera giữ. Việc đầu tiên người ấy tìm là một ca gác chợ sáng.",
+          "effects": {
+            "wealth": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_arena_rest_exit_end",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_arena_rest_exit_return",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "life_arena_rest_exit"
+        ]
+      },
+      "text": "Arden mang tới một mảnh giấy gấp kiểu cũ. Một người khác từ Huyết Sa muốn đi. Arden hỏi bạn nên đứng tên làm chứng công khai, hay để người ra đi tự chọn có để lại dấu vết.",
+      "choices": [
+        {
+          "label": "Cùng Arden mở một bàn giải giấy tờ trước chợ",
+          "text": "Ngày mở bàn, Arden đặt một ghế trống bên cạnh cho bất cứ ai cần người đứng ra làm chứng.",
+          "effects": {
+            "fame": 4
+          },
+          "moment": "Giúp người rời đấu trường tự đọc hợp đồng",
+          "epilogue": "Cái ghế trước chợ của Arden dành cho người muốn tự đọc dòng cuối trong hợp đồng Huyết Sa."
+        },
+        {
+          "label": "Trao cho Arden cách hẹn kín mà Sera từng dùng",
+          "text": "Arden thuộc lòng dấu hẹn rồi xóa nó khỏi mảnh giấy. Tối ấy đèn ở cổng sau sáng muộn hơn thường lệ.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Giữ một lối kín cho người muốn rời Huyết Sa",
+          "epilogue": "Bạn để lại một lối ra mà người qua có thể tự quyết tên mình có được ghi hay không."
+        }
+      ]
+    }
+  ]
+}

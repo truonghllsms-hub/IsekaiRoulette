@@ -35,3 +35,23 @@ test('private and underground professions use personal milestone prose throughou
  const jobs=data.jobs.filter(j=>j.progression);assert.ok(jobs.some(j=>j.id==='human_merchant'));assert.ok(jobs.some(j=>j.id==='human_assassin'));for(const j of jobs){assert.equal(j.promo.length,j.ranks.length-1);assert.doesNotMatch(JSON.stringify(j.promotionCopy),/hội đồng|giám thị|chấm thi/i);}
  for(const job of ['human_merchant','human_assassin','human_smith']){const c=person(job);step(c);assert.equal(c.pending?.kind,'promotion');assert.doesNotMatch(c.pending.text,/hội đồng|chấm thi/i);assert.match(c.pending.choices[0].label,/kinh doanh|phi vụ|tay nghề/);}
 });
+
+test('two deferrals open a lasting and reversible decision to keep the current rank',()=>{
+  const c=person();
+  for (let i=0;i<2;i++){
+    c.nextPromo=0;c.nextPromoClick=0;
+    step(c);
+    assert.equal(c.pending.kind,'promotion');
+    assert(!c.pending.choices.some(ch=>ch.act?.type==='settleRank'));
+    E.choose(c,quiet,c.pending.choices.findIndex(ch=>ch.act?.type==='promoteWait'),()=>0.5);
+  }
+  c.nextPromo=0;c.nextPromoClick=0;
+  step(c);
+  E.choose(c,quiet,c.pending.choices.findIndex(ch=>ch.act?.type==='settleRank'),()=>0.5);
+  assert(E.promotionPaused(c));
+  for (let i=0;i<5;i++) { step(c); assert.notEqual(c.pending?.kind,'promotion'); }
+  c.pending=null;
+  assert(E.resumePromotion(c));
+  step(c);
+  assert.equal(c.pending.kind,'promotion');
+});

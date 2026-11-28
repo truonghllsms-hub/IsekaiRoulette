@@ -1,0 +1,473 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_epoch_dragon_famine_return",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_dragon_famine",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_dragon_famine_decided"
+        ]
+      },
+      "text": "Một người giữ kho dưới núi mang đến bản kê cống nạp cũ. Hai làng sắp cùng thiếu lương. Họ cần quyết cái kho sẽ mở theo lệnh của ai.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_famine_aid"
+            ]
+          },
+          "text": "Đời cháu của người từng nhận hạt giống tìm tới, đem theo một túi lúa thu từ vụ đầu. Giờ làng họ còn dư, làng bên lại thiếu. Họ xin quyền mở kho dưới núi cho người đến sau."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_famine_impose"
+            ]
+          },
+          "text": "Hậu duệ người từng thề trả cống mang lên một chuỗi thẻ nợ. Mỗi đời thêm một thẻ; lần này, cả chuỗi dài hơn dây đeo. Họ xin tháo lời thề trước mùa gieo."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_famine_delegate"
+            ]
+          },
+          "text": "Hai làng từng tự lo qua mùa đói đã mở được kho chung. Người trông kho tìm tới khi một lãnh chúa mới đòi đứng tên số lúa trong đó."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_famine_failed"
+            ]
+          },
+          "text": "Người giữ kho mới mang đến một hòm cháy dở từ cuộc cứu đói thất bại. Bên trong còn tên các nhà từng chờ phần. Họ xin lần này quyền mở kho được ghi rõ từ đầu."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Trao chìa cho những làng cùng giữ kho",
+          "text": "Các làng chia chìa và lên lịch mở kho ngay dưới mái hiên. Họ để người chưa kịp gieo được nhận trước.",
+          "moment": "Trao kho lúa lại cho các làng dưới núi",
+          "epilogue": "Kho dưới núi vẫn mở vào mùa đói. Tiếng gọi người giữ chìa đi từ làng này sang làng khác.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Giữ chìa của mình và khắc hạn mở kho trước ngày gieo",
+          "text": "Bạn khắc ngày lên mặt đá. Những người giữ kho sau này được phép lên núi đòi đúng ngày đã định.",
+          "moment": "Định ngày dân làng được đòi mở kho",
+          "epilogue": "Người dưới núi biết ngày kho phải mở. Ngày ấy còn khắc trên đá cạnh cửa.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_epoch_dragon_frontier_return",
+      "races": [
+        "dragon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_dragon_frontier",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_dragon_frontier_decided"
+        ]
+      },
+      "text": "Dưới cột mốc cũ, hai làng xin bạn quyết quyền qua bến khi nước dâng.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_frontier_aid"
+            ]
+          },
+          "text": "Chắt của hai người từng đứng cạnh bạn khi đặt mốc mang lên một phiến đá dính bùn. Dòng sông đã đổi bờ. Nếu giữ nguyên mốc, một làng sẽ mất lối xuống nước."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_frontier_impose"
+            ]
+          },
+          "text": "Lời quy phục từng ổn định hai bờ nay được truyền lại bằng hai bản khác chữ. Đời cháu mang cả hai lên và xin bạn chỉ ra bản nào cho phép đi qua bến."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_frontier_delegate"
+            ]
+          },
+          "text": "Hai bờ đã tự thay mốc ba lần. Bây giờ dòng mới cắt đôi bãi chăn; người từng thay mốc xin một lối để gia súc hai bên cùng qua."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_dragon_frontier_failed"
+            ]
+          },
+          "text": "Bia cũ vỡ trong lúc giằng co, nay một người thợ đem trả hai nửa. Cả hai bờ đều chờ một cách qua sông mà không phải dựng lại cuộc tranh chấp."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Để hai làng cùng dựng bến và thay người giữ theo mùa",
+          "text": "Người hai bờ đưa từng tấm ván ra lắp. Lượt giữ đầu tiên được bốc ngay dưới chân bến.",
+          "moment": "Giao hai làng cùng giữ bến mới",
+          "epilogue": "Bia nằm ngang làm bậc xuống nước. Người hai bờ tự đổi lượt giữ bến mỗi mùa.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Giữ đường mốc và dành bến cho người cả hai phía",
+          "text": "Bạn đặt dấu riêng trên gỗ bến. Mỗi đoàn qua có thể chỉ vào dấu nếu người trông bến đòi thu phí sai lệ.",
+          "moment": "Giữ quyền qua bến cho cả hai phía",
+          "epilogue": "Bến có dấu của bạn. Dưới dấu ấy, người hai bờ đều qua được sông.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_epoch_vampire_famine_return",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_vampire_famine",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_vampire_famine_decided"
+        ]
+      },
+      "text": "Người giữ sổ huyết tộc đem tới hai bản kê. Khu phố thiếu bánh và đêm nay tới lượt nộp phần cho dinh cũ.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_famine_aid"
+            ]
+          },
+          "text": "Chắt của người trao hòm rỗng mang tới chiếc cân đồng. Những nhà từng sống nhờ kho cứu đói xin giữ cân ở chợ để định phần khi giá bánh tăng trở lại."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_famine_impose"
+            ]
+          },
+          "text": "Một đứa con của người từng nhận món nợ cống nạp mang hai tờ danh sách. Nhà nào hết lúa đang bị buộc trả bằng máu. Người mang sổ xin bạn đọc từng dòng."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_famine_delegate"
+            ]
+          },
+          "text": "Khu phố tự qua mùa đói bằng lò bánh chung. Đời này, hai dòng họ lớn muốn đứng tên lò và chọn ai được đứng hàng trước."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_famine_failed"
+            ]
+          },
+          "text": "Chiếc cân ở kho cũ đã gãy tay đòn từ lần cứu đói không thành. Người cân lương mới đem theo cân của họ, xin quyền quyết chuẩn đong cả khu phố."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Tách khoản huyết khế khỏi lương thực và giao cân cho chợ",
+          "text": "Người giữ sổ gạch một đường giữa hai khoản. Một gia đình từng tránh cổng dinh tới nhận bánh ngoài chợ.",
+          "moment": "Giao việc chia bánh cho người ở chợ",
+          "epilogue": "Chiếc cân ở chợ chỉ còn dùng để cân bánh. Tên người nhận nằm trong sổ của chính khu phố.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Giữ kho dự trữ và cho các bếp cử người kiểm sổ",
+          "text": "Đêm sau, người trông kho chờ đủ đại diện rồi mới lấy cân. Họ ghi cả lượng vơi đi lẫn lượng phát ra.",
+          "moment": "Để người trong phố kiểm kho dự trữ",
+          "epilogue": "Người trong phố thay nhau đứng bên cân. Sổ kho còn mở kể cả sau hồi chuông tối.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_epoch_vampire_frontier_return",
+      "races": [
+        "vampire"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_vampire_frontier",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_vampire_frontier_decided"
+        ]
+      },
+      "text": "Hai người giữ phố tới xin một quy tắc chung cho ngõ hẹp từng nằm giữa hai huyết khế.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_frontier_aid"
+            ]
+          },
+          "text": "Hậu duệ của hai người được bạn bảo hộ giờ sống đan nhà trong cùng một phố. Họ hỏi tại sao đứa trẻ qua ngõ chơi lại bị tính là bước sang đất của dòng họ khác."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_frontier_impose"
+            ]
+          },
+          "text": "Hai bản huyết khế cũ vẫn buộc các nhà đứng một phía. Một người sinh ra từ cả hai dòng họ đem đến hai lá thư từ chối quyền đi qua ngõ."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_frontier_delegate"
+            ]
+          },
+          "text": "Hai khu phố từng tự kẻ ranh nay dùng chung một giếng. Những người lấy nước lúc đêm xin bỏ vạch nằm ngay giữa hàng chờ."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_vampire_frontier_failed"
+            ]
+          },
+          "text": "Sau lần chia ranh thất bại, cửa giữa hai phố đã đóng nhiều năm. Người thợ làm bản lề mới đến hỏi ai sẽ có quyền cầm chìa."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Để các nhà giữ lối đi và giếng theo lượt",
+          "text": "Người đầu tiên cầm chìa đi dọc ngõ mời cả hai phía ghi tên. Lượt đầu có người từ một nhà mới chuyển tới.",
+          "moment": "Mở lối chung giữa hai phố",
+          "epilogue": "Ngõ ấy còn một hàng người lấy nước, dù nhà họ từng thuộc hai huyết khế.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Giữ ranh của các dòng họ và ban quyền đi lại cho từng cư dân",
+          "text": "Người giữ sổ viết tờ quyền qua ngõ đầu tiên cho một người có hai họ. Họ gấp nó vào túi và tự mở cửa.",
+          "moment": "Ghi quyền qua ngõ cho từng cư dân",
+          "epilogue": "Đường ranh còn trong sổ. Từng người qua ngõ mang quyền đi lại dưới tên mình.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_epoch_high_demon_famine_return",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_high_demon_famine",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_high_demon_famine_decided"
+        ]
+      },
+      "text": "Người coi lò mang tới một phiến sáp niêm kho. Dưới Vực Thẳm, ai đứng tên phiến sáp sẽ được chia trước qua mùa cạn.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_famine_aid"
+            ]
+          },
+          "text": "Đời sau của người từng nhận ma tinh cứu lò đem trả viên cuối cùng. Một khu xưởng khác vừa tắt lửa, và họ xin chuyển nguyên phần dự trữ cho những người chưa từng có tên trong kho."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_famine_impose"
+            ]
+          },
+          "text": "Món nợ cũ đã chuyển từ chủ xưởng sang người học việc. Một người học mang phiến sáp tới, chỉ chỗ tên mình được đóng vào ngay ngày bắt đầu làm."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_famine_delegate"
+            ]
+          },
+          "text": "Thợ lò từng tự sống qua mùa cạn nay biết dự trữ riêng. Họ xin đem lượng dư tới những xưởng phải vay từ chủ nợ mà bạn từng để họ tự thương lượng."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_famine_failed"
+            ]
+          },
+          "text": "Sau lần cứu kho bất thành, tro còn dính ở mặt sau phiến sáp. Người coi lò đời mới xin ghi lượng dự trữ trước khi ai đó kịp đưa ra lời thề khác."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Gỡ tên chủ nợ và cho các xưởng tự ghi lượt nhận",
+          "text": "Các xưởng mang phiến sáp ra trước lối chung. Tên mới đầu tiên thuộc về người vừa tắt lò.",
+          "moment": "Trao danh sách cấp ma tinh cho người trông lò",
+          "epilogue": "Phiến sáp qua tay người trông lò mỗi mùa. Họ tự ghi thứ tự xưởng được nhận.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Giữ niêm của mình và cho thợ lò quyền kiểm kê",
+          "text": "Mỗi lần tháo niêm có một người trực từ ngoài xưởng. Họ đọc to số dự trữ rồi mới cân phần đem đi.",
+          "moment": "Cho thợ trực kiểm kho sau khi tháo niêm",
+          "epilogue": "Niêm Vực Thẳm vẫn giữ kho. Người thợ đứng cạnh có quyền đọc số còn lại cho mọi nhà.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_epoch_high_demon_frontier_return",
+      "races": [
+        "high_demon"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "epoch_high_demon_frontier",
+        "years": 280
+      },
+      "require": {
+        "free": true,
+        "flags": [
+          "epoch_high_demon_frontier_decided"
+        ]
+      },
+      "text": "Hai đời giữ chốt đòi cùng một lối đi qua tầng đá. Họ mang bản đo tới nơi ngày xưa bạn tuyên bố ranh giới.",
+      "contextText": [
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_frontier_aid"
+            ]
+          },
+          "text": "Hậu duệ của hai nhà từng đứng cạnh bạn khi chia ranh cho thấy mái nhà của họ nay chạm nhau. Duy nhất lối xuống tầng dưới vẫn bị khóa bằng hai ổ khóa khác nhau."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_frontier_impose"
+            ]
+          },
+          "text": "Hai nhà từng quy phục cùng mang chân danh của bạn tới chốt. Mỗi nhà đọc đúng một nửa câu, đủ để buộc nhà kia đứng ngoài chứ chưa đủ mở cửa."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_frontier_delegate"
+            ]
+          },
+          "text": "Những nhóm từng tự thương lượng ranh giới đã thay nhau gác chốt. Hôm nay tầng đá đổi lối; họ muốn biết người đến sau có được cầm chìa ca đầu."
+        },
+        {
+          "require": {
+            "flags": [
+              "epoch_high_demon_frontier_failed"
+            ]
+          },
+          "text": "Chốt từng đóng sập trong cuộc tranh ranh. Người trông cửa mới đem gỗ của cả hai phía để thay cánh. Họ xin một cách khóa mà cả hai phía cùng mở được."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Để hai bên chia ổ khóa theo ca chung",
+          "text": "Ca đầu có hai người cầm chìa, sau đó đến lượt người học mới. Họ đọc tên nhau trước mỗi lần đổi ca.",
+          "moment": "Giao lối qua cho hai ca giữ chung",
+          "epilogue": "Ở chốt tầng đá, hai người gọi tên nhau trước khi sang ca. Cửa mở cho người có việc qua.",
+          "effects": {
+            "epochChange": {
+              "domain": -2,
+              "legacy": 5
+            }
+          }
+        },
+        {
+          "label": "Ghi một quyền qua cửa chung dưới tên mình",
+          "text": "Một người từng bị bỏ lại đọc dòng chữ đầu tiên cho cả chốt nghe. Cả hai nhà đều ký tên bên dưới.",
+          "moment": "Ghi quyền qua chốt cho mọi nhà sống bên ranh",
+          "epilogue": "Chân danh của bạn còn trên cửa. Dòng chữ cạnh nó cho cả hai phía qua cùng một lối.",
+          "effects": {
+            "epochChange": {
+              "domain": 3,
+              "legacy": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

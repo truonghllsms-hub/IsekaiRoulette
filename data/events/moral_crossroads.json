@@ -160,7 +160,7 @@
    "teen",
    "adult"
   ],
-  "weight": 30,
+  "weight": 22,
   "text": "Mất mùa năm thứ ba. Đoàn thương nhân đi về phương Nam thiếu người khuân vác. Mẹ bạn không nói gì, chỉ gói cho bạn một nắm cơm.",
   "choices": [
    {
@@ -169,7 +169,8 @@
     "effects": {
      "wealth": 15,
      "LUCK": 1,
-     "joy": -5
+     "joy": -5,
+     "flags": ["life_migration_leave"]
     },
     "moment": "Tha hương cầu thực"
    },
@@ -178,7 +179,8 @@
     "text": "Bạn ở lại, cày lại mảnh ruộng nứt nẻ. Năm sau trời mưa. Mẹ bạn cười lần đầu tiên sau ba năm.",
     "effects": {
      "joy": 8,
-     "STR": 1
+     "STR": 1,
+     "flags": ["life_migration_stay"]
     },
     "moment": "Ở lại với quê nhà nghèo khó"
    }
@@ -187,7 +189,13 @@
    "human"
   ],
   "require": {
-   "motherAlive": true
+    "motherAlive": true,
+    "below": { "wealth": 35 },
+    "notFlags": [
+     "peasant",
+     "refugee",
+     "mercenary_camp"
+    ]
   }
  },
  {
@@ -260,36 +268,92 @@
  },
  {
   "id": "moral_beast_hunt",
-  "path": "moral",
+  "pack": true,
   "stages": [
    "teen",
    "adult"
   ],
   "weight": 30,
-  "text": "Lần đầu đi săn một mình, bạn dồn được một con nai mẹ vào khe đá. Sau lưng nó, một con nai con run rẩy.",
+  "text": "Nửa mùa săn trôi qua mà kho của xóm vẫn trống. Kellan chỉ cho bạn một con nai mẹ mắc giữa hai vách đá. Con non còn đủ chỗ chạy. Dưới chân hai người còn một lối hẹp, có thể dẫn cả đôi ra ngoài.",
   "choices": [
    {
-    "label": "Ra tay",
-    "text": "Bộ tộc ăn no ba ngày. Họ gọi bạn là thợ săn. Bạn nhớ mãi tiếng kêu của con nai nhỏ.",
+    "label": "Lấy thịt cho những nhà đang thiếu ăn",
+    "text": "Kellan giữ lối cho con non chạy. Bạn mang phần thịt về và cùng anh cân từng suất ở bếp chung.",
     "effects": {
-     "STR": 1,
      "fame": 3,
-     "wealth": 5
+     "wealth": 4,
+     "flags": [
+      "life_beast_hunt_share"
+     ]
     },
-    "moment": "Lần săn đầu tiên"
+    "moment": "Chia phần trong chuyến săn với Kellan"
    },
    {
-    "label": "Hạ cung xuống",
-    "text": "Bạn trở về tay không, bị cười suốt mùa. Mùa sau, rừng đầy nai.",
+    "label": "Chừa lối cho cả nai mẹ và con non",
+    "text": "Kellan chờ hai con qua hết rồi mới đứng lên. Bạn về nói rõ với những người đang đợi chia phần rằng hai người sẽ tìm nguồn ăn khác.",
     "effects": {
-     "LUCK": 1,
-     "joy": 3
+     "joy": 3,
+     "flags": [
+      "life_beast_hunt_spare"
+     ]
     },
-    "moment": "Tha cho mẹ con con nai"
+    "moment": "Chừa lối thoát ở chuyến săn với Kellan"
    }
   ],
   "races": [
    "beastman"
+  ],
+  "lifeChapter": true,
+  "minAge": 12,
+  "require": {
+   "free": true,
+   "any": [
+    {
+     "focus": "adventure"
+    },
+    {
+     "job": "bm_hunter"
+    }
+   ]
+  },
+  "contextText": [
+   {
+    "require": {
+     "subtype": "wolf"
+    },
+    "text": "Tộc Sói đã hẹn chia cho mọi bếp phần thịt đầu tiên. Kellan cầm danh sách trên tay khi hai người dồn được một con nai mẹ vào khe. Con non chưa biết chạy đường đá. Kellan hỏi có chừa lối cho cả đôi hay lấy phần đã hứa."
+   },
+   {
+    "require": {
+     "subtype": "bear"
+    },
+    "text": "Những nhà tộc Gấu đang hong giá phơi thịt trước mùa tuyết. Kellan tới báo một con nai mẹ mắc ở bờ suối dưới làng. Bạn đủ khỏe để dịch thân cây chặn lối. Sau thân cây có một con non đang đợi."
+   },
+   {
+    "require": {
+     "subtype": "cat"
+    },
+    "text": "Kellan rủ bạn đi xem những hố bẫy mới dọc lối lên sườn núi. Ở hố cuối có một con nai mẹ. Con non đứng phía ngoài, ở ngay chỗ bạn có thể đặt một tấm ván để mẹ nó trèo lên."
+   },
+   {
+    "require": {
+     "subtype": "fox"
+    },
+    "text": "Kellan nhận một túi bột đặt trước từ người mua thịt. Hai người tìm được con nai đầu tiên ở rìa đường buôn, cùng một con non theo nó sát gót. Người mua đang chờ ở phía bên kia dốc."
+   },
+   {
+    "require": {
+     "subtype": "dog"
+    },
+    "text": "Trong buổi tuần đêm, Kellan bắt gặp một con nai mẹ đẩy con non khỏi hàng rào chắn. Bên kia là kho lương mà xóm giao hai người trông. Có một cổng hẹp để đuổi cả đôi trở về rừng."
+   }
+  ],
+  "npcs": [
+   {
+    "name": "Kellan",
+    "race": "Beastman",
+    "position": "người đi cùng chuyến săn"
+   }
   ]
  },
  {

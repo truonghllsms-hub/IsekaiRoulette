@@ -335,8 +335,12 @@ function build(raceId, opts) {
     if (name && name.length > 40) name = null;
     return { name, race: ren(p[1] || ""), role: ren(p[2] || ""), trait: ren(p[3] || ""), status, note: ren(p.slice(4).join(" · ")) };
   }
+  const playableSubtypes = meta.subtypes || [];
+  const retiredSubtypes = meta.retiredSubtypes || [];
+  const subtypeIn = (subtypes, text) => subtypes.find((x) => new RegExp(`tộc ${x.word}(?![a-zà-ỹ])`, "i").test(text));
   const origins = parsed.origins.map((o) => {
-    const st = (meta.subtypes || []).find((x) => new RegExp(`tộc ${x.word}(?![a-zà-ỹ])`, "i").test(o.name + " " + (o.tail || "")));
+    const title = o.name + " " + (o.tail || "");
+    const st = subtypeIn(playableSubtypes, title);
     const out = { id: o.id, name: ren(o.name).replace(/\s*\(chỉ [^)]*\)\s*/i, " ").trim(), weight: o.weight, text: ren(o.text), siblings: ren(o.siblings || ""), home: ren(o.home || ""), effects: effects(o.effects || {}) };
     const f = person(o.father), mo = person(o.mother), mk = person(o.maker);
     if (f) out.father = f;
@@ -350,6 +354,7 @@ function build(raceId, opts) {
     if (!f && !mo) out.noParents = true;
     if (o.past) out.past = ren(o.past);
     if (st) out.subtype = st.id;
+    else if (subtypeIn(retiredSubtypes, title)) out.retired = true;
     return out;
   });
 
@@ -460,7 +465,8 @@ function build(raceId, opts) {
       if (e.recall && e.recall.length) ev.recall = e.recall.map((r) => ({ flags: r.flags, text: ren(r.text) }));
       ev.weight = /_arc_/.test(e.id) ? 100 : /_band_.*_1$/.test(e.id) ? 35 : /_minion_rec_/.test(e.id) ? 25 : /_minion_/.test(e.id) ? 15 : 40;
     }
-    for (const st of meta.subtypes || []) if (new RegExp(`(beastman )?tộc ${st.word}(?![a-zà-ỹ])`, "i").test(e.when || "")) req.subtype = st.id;
+    const subtype = subtypeIn([...playableSubtypes, ...retiredSubtypes], e.when || "");
+    if (subtype) req.subtype = subtype.id;
 
     // evolutions: sign → ascension → after
     // scripts without "NHÁNH" headers: the branch is named in the id (troll_evo_stone_sign → key "stone")
@@ -502,6 +508,7 @@ function build(raceId, opts) {
     // events the script gives no stage for skip stages where the race cannot act yet (a dragon egg)
     if (!ev.stages && meta.defaultStages && !/_evo_|_post_/.test(e.id)) ev.stages = meta.defaultStages;
     if (o.stages) ev.stages = o.stages;
+    if (o.contextText) ev.contextText = o.contextText;
     if (o.npcs) ev.npcs = o.npcs;
     if (o.focus) ev.focus = o.focus;
     if (o.eras) ev.eras = o.eras;
