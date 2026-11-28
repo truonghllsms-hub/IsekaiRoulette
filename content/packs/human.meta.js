@@ -9,6 +9,11 @@ module.exports = {
   story: "content/scripts/human_story.txt",
   exclusive: true,
   castContexts: { friend_b: ["free", "slave"] },
+  parents: {
+    human_bg_harlot: {mother:{name:"Isolde",race:"Human",role:"Kỹ nữ",trait:"Cam chịu nhưng thương con",note:"Còn sống."}},
+    human_bg_hunter: {mother:{name:"Brina",race:"Human",role:"Người thuộc da",trait:"Tháo vát, mạnh mẽ",note:"Còn sống."}},
+    human_bg_noble_bastard: {father:{name:"Lord Aubray",race:"Human",role:"Quý tộc/Hiệp sĩ",trait:"Ngạo mạn, quyền lực",status:"gone",note:"Bỏ đi (quay về dinh thự)."}},
+  },
   questOverrides: {
     human_story_arena_ghost: { npcs: [{ name: "Dorian", race: "Human", position: "Bá tước, người thuê bạn điều tra đấu trường" }] },
   },
@@ -28,6 +33,7 @@ module.exports = {
   ],
 
   rename: [
+    ["kinh mạch", "mạch ma lực"], ["tư bản", "giới chủ"],
     ["Thuần Thú Sư", "Tamer"],
   ],
 
@@ -114,6 +120,30 @@ module.exports = {
     earlyUntil: "teen",},
 
   overrides: {
+    human_party_party_a_join: {
+      weight: 18,
+      require: {
+        free: true,
+        any: [
+          { focus: ["adventure", "social"] },
+          { job: ["human_ranger", "human_swordsman", "human_mercenary", "human_tamer"] },
+        ],
+      },
+      choicePatch: {
+        1: { moment: "Nhận một chuyến cùng Dawn Torch rồi trở về" },
+        2: { moment: "Từ chối lời mời đi xa của Dawn Torch" },
+      },
+      contextText: [
+        { require: { flags: ["life_farmer_irrigate"] }, text: "Lyra gặp bạn ở cửa mương. Dawn Torch sắp hộ tống người sửa đê qua vùng nước xiết. Cô hỏi liệu bạn có cùng họ đi khảo sát trước, rồi đưa ra lời mời gia nhập để phụ trách những chuyến tương tự." },
+        { require: { flags: ["life_farmer_leave"] }, text: "Kael xếp hàng xin việc ở bến xe phương Nam, đúng nơi Dawn Torch nhận chuyến hộ tống đầu tiên. Anh chìa cho bạn tờ ghi lộ trình. Một chặng đi qua mái hiên cũ, nơi người mới đến quê bạn vẫn đợi việc." },
+        { require: { flags: ["life_refugee_ferry"] }, text: "Lyra mang tới một cọc chỉ đường bị nước cuốn khỏi bến. Dawn Torch đang tìm người biết đọc mực nước để đưa một đoàn qua ngập. Cô hỏi bạn muốn nhận chuyến này hay đi cùng đội lâu hơn." },
+        { require: { flags: ["life_refugee_shelter"] }, text: "Lyra đến mái trú lúc giàn phơi vẫn mắc đầy chăn ướt. Cô đặt thuốc xuống, hỏi bạn muốn nhận một chuyến đi lấy thêm đồ hay gia nhập Dawn Torch để tự chọn nơi những chuyến sau sẽ tới." },
+        { require: { flags: ["life_camp_share"] }, text: "Kael tìm bạn ở bàn cân ngoài hàng rào Sói Bạc. Dawn Torch có người hộ tống xe, nhưng chưa có ai dám ghi phần phát cho dân vào sổ. Anh đặt chìa khóa thùng lương giữa hai người và hỏi bạn có muốn đi cùng." },
+        { require: { flags: ["life_camp_guard"] }, text: "Kael hỏi về con dấu trên một tờ xin cấp lương đã quá hạn. Dawn Torch muốn lấy hàng ngay đêm nay, còn xe vẫn thiếu người biết đọc đường tiếp tế. Anh mời bạn đi và tự định giờ đoàn phải tới nơi." },
+        { require: { focus: "social" }, text: "Bạn gặp Lyra ở bảng việc chung đang gạch tên những nhà chưa nhận được thuốc. Dawn Torch có thể chuyển túi đầu tiên ngay trong ngày. Cô hỏi bạn muốn đi chung một chuyến hay góp sức lâu dài với đội." },
+        { require: { focus: "adventure" }, text: "Bạn và Kael đến cùng lúc trước một cây cầu gãy. Anh đặt bản đồ của Dawn Torch lên trụ cầu, chừa một góc cho bạn vẽ lối vòng mình vừa tìm thấy. Xong việc, anh mời bạn đi cùng đội." },
+      ],
+    },
     human_cast_friend_b_1: { require: { captiveKinds: ["slave"] } },
     human_parent_return: { require: { parentGone: "any" } },
     human_parent_heirloom: { require: { parentDead: "any" } },

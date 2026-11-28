@@ -1,0 +1,359 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_migration_leave_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_migration_leave"
+        ]
+      },
+      "text": "Người khuân vác mới trong đoàn đến từ con đường bạn từng đi. Trong túi anh có mảnh giấy ghi giá gạo ở quê và một lời nhắn hỏi chuyến nào chạy về. Anh muốn biết mình có nên gom đủ tiền cho chuyến về hay dùng khoản đó để đón cả nhà.",
+      "choices": [
+        {
+          "label": "Tổ chức một chuyến về có chỗ trống cho người muốn đi",
+          "text": "Bạn hỏi từng người liệu họ có ai đang đợi ở quê. Khi xe lăn bánh, trong đoàn có vài người đã lâu không nghe gọi tên làng mình.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Mở chuyến xe trở về cho người đi làm xa",
+          "epilogue": "Người khuân vác mới nhớ ngày xe chạy ngược về quê. Bạn đã chừa chỗ cho người chưa mua được vé."
+        },
+        {
+          "label": "Giúp gửi thư và tìm nhà đón người thân sang ở",
+          "text": "Bạn ghi một địa chỉ đủ rõ để người lạ cũng tìm được. Lần xe đến, ngoài hành lý có một túi tro bếp gói kín.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Tìm nhà cho những người theo thân nhân tha hương",
+          "epilogue": "Người mới đến tìm đúng ngõ bạn đã ghi. Sau bữa đầu, nhà họ cũng có mùi khói bếp quen."
+        }
+      ],
+      "after": {
+        "id": "moral_human_leave",
+        "years": 6
+      }
+    },
+    {
+      "id": "life_migration_stay_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_migration_stay"
+        ]
+      },
+      "text": "Một thương nhân từng đi phương Nam trở lại mua hết lúa ngay lúc gặt. Vài nhà muốn trả nợ ngay. Những nhà khác nhớ mùa đã phải chờ mưa mà chẳng còn hạt giống để gieo.",
+      "choices": [
+        {
+          "label": "Giữ lại phần giống chung trước khi cân cho đoàn buôn",
+          "text": "Bạn và những nhà còn nợ đong từng phần, đặt túi giống ở nơi ai cũng biết cửa. Đoàn buôn chờ cân đến lượt sau.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Giữ túi giống chung qua mùa trả nợ",
+          "epilogue": "Về sau, người cân lúa luôn đong phần gieo cho mùa tới trước khi gọi xe buôn tới."
+        },
+        {
+          "label": "Bán để trả nợ và hẹn đổi giống với làng bên",
+          "text": "Xe buôn chở hết phần đã đặt. Sang ngày gieo, một chiếc xe nhỏ hơn mang tới giống từ nơi chưa từng bán chung với làng bạn.",
+          "effects": {
+            "wealth": 4
+          },
+          "moment": "Đổi giống với làng bên để qua mùa nợ",
+          "epilogue": "Khế nợ cũ biến khỏi sổ. Trên bìa mới có tên hai làng vừa học cách giữ giống cho nhau."
+        }
+      ],
+      "after": {
+        "id": "moral_human_leave",
+        "years": 6
+      }
+    },
+    {
+      "id": "life_dawn_one_trip",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "pa_one_trip"
+        ]
+      },
+      "text": "Khi gặp lại ở trạm xe, Lyra đưa trả tờ phiếu trên đó bạn từng ghi giờ quay về. Dawn Torch còn giữ thói quen hỏi người đi cùng cần có mặt ở nhà khi nào. Vài người làm công ở trạm muốn có bản phiếu để áp dụng cho chuyến của họ.",
+      "choices": [
+        {
+          "label": "Cho trạm dùng phiếu và để người làm tự ghi giờ về",
+          "text": "Lyra in thêm một ô trống ở cuối trang. Buổi sau, một người làm chuyến đầu viết rằng họ phải về kịp bữa tối.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Giữ quyền tự định ngày về cho người đi chuyến",
+          "epilogue": "Dawn Torch đi tiếp. Tờ phiếu của bạn ở lại trạm, để người nhận việc tự ghi giờ về."
+        },
+        {
+          "label": "Giữ một bản phiếu và nhận những chuyến bạn tự chọn",
+          "text": "Lyra ghi địa chỉ trạm lên mép giấy, để người cần giúp có thể hỏi thẳng bạn về từng chuyến.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Nhận những chuyến riêng từ trạm xe",
+          "epilogue": "Bạn đi nhiều con đường cùng người khác. Mỗi lần đi, ngày về vẫn do bạn ghi."
+        }
+      ],
+      "after": {
+        "id": "human_party_party_a_join",
+        "years": 4
+      }
+    },
+    {
+      "id": "life_dawn_declined",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "pa_rejected"
+        ]
+      },
+      "text": "Một đoàn lạ tới ngã rẽ nơi bạn từng từ chối Dawn Torch. Bên cột mốc có bản đường đã nhòe. Người giữ trạm hỏi bạn có muốn nhận vẽ lại đường quanh vùng hay giữ việc ấy cho những người đi thường xuyên hơn.",
+      "choices": [
+        {
+          "label": "Nhận việc và hỏi các nhà ven đường nơi họ muốn đặt dấu",
+          "text": "Một người giữ bến chỉ bạn chỗ khách đi bộ thường dừng. Dấu đường mới có cả nơi được xin nước.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Ghi lối đi bộ và chỗ xin nước lên bản đồ",
+          "epilogue": "Bạn ở lại đủ lâu để ghi cả những nơi khách bộ hành có thể dừng xin nước."
+        },
+        {
+          "label": "Chỉ người giữ trạm cách ghi dấu rồi tiếp tục việc của mình",
+          "text": "Bạn để lại thước và chỉ cách đo từ cột mốc. Những đường vẽ mới dần mang nét tay người giữ trạm.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Để lại thước vẽ đường cho trạm",
+          "epilogue": "Tấm bản đồ có thêm đường sau khi bạn đi. Người giữ trạm đã học cách tự vẽ tiếp."
+        }
+      ],
+      "after": {
+        "id": "human_party_party_a_join",
+        "years": 6
+      }
+    },
+    {
+      "id": "life_beast_hunt_share_return",
+      "races": [
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_beast_hunt_share"
+        ]
+      },
+      "text": "Kellan đem đến chiếc cân từng dùng bên bếp. Một gia đình vừa mất người đi săn muốn được nhận phần trước khi cân tiền công. Có người trả lời rằng nếu làm thế, đến mùa sau sẽ chẳng ai chịu vào rừng.",
+      "choices": [
+        {
+          "label": "Ghi suất cố định cho những bếp mất người",
+          "text": "Kellan phát phần ấy trước rồi mới cân phần của đội săn. Buổi sau, một người từ bếp từng được nhận tới giúp hong thịt.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Dành phần đầu tiên cho những bếp thiếu người",
+          "epilogue": "Chiếc cân của Kellan còn dùng mỗi mùa. Phần đầu được đặt sang một bên trước khi chia công."
+        },
+        {
+          "label": "Lập ca trông kho cho những ai không thể đi săn",
+          "text": "Người lớn tuổi chọn giờ ít lạnh. Người nhỏ hơn học giữ sổ, và tên của họ có mặt cùng tên đội săn.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Ghi người giữ kho vào sổ chia phần",
+          "epilogue": "Sổ chia thịt còn tên những người giữ kho qua mùa rét, bên cạnh tên người đi săn."
+        }
+      ],
+      "after": {
+        "id": "moral_beast_hunt",
+        "years": 4
+      }
+    },
+    {
+      "id": "life_beast_hunt_spare_return",
+      "races": [
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_beast_hunt_spare"
+        ]
+      },
+      "text": "Kellan tìm thấy dấu chân của cả một đàn nai trên lối hẹp hai người từng chừa. Chúng đi qua thửa trồng mới, làm hỏng hai luống. Người dưới xóm hỏi bạn muốn chắn lối hay dành một dải đất trống cho đàn đi.",
+      "choices": [
+        {
+          "label": "Đổi một dải đất lấy lối đi cho đàn",
+          "text": "Kellan cắm cọc cách mép ruộng một quãng. Người trồng hai luống bị hỏng được ưu tiên thửa bên bờ.",
+          "effects": {
+            "wealth": -3,
+            "joy": 4
+          },
+          "moment": "Để lại lối qua giữa hai thửa ruộng",
+          "epilogue": "Giữa hai thửa ruộng còn một lối hẹp. Dấu chân nai chạy dọc bờ, ngoài phần đất đã gieo."
+        },
+        {
+          "label": "Cùng Kellan dời hàng chắn và mở lối vòng",
+          "text": "Đêm đầu hai người theo dấu tới hết lối mới. Sáng sau có nai qua, còn hàng ngoài của ruộng vẫn nguyên.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Dời hàng chắn để gìn giữ cả ruộng lẫn lối nai",
+          "epilogue": "Kellan chỉ cho những đứa trẻ xem chỗ đàn nai đổi hướng và ruộng bắt đầu lên cây."
+        }
+      ],
+      "after": {
+        "id": "moral_beast_hunt",
+        "years": 4
+      }
+    },
+    {
+      "id": "life_home_table",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "job": "none",
+        "focus": "rest"
+      },
+      "text": "Một bàn dài nằm dưới mái hiên bỏ trống. Maren, người giữ giếng, xin bạn đứng ra nhận chìa khóa nhà chung. Khu này có người về muộn cần một bữa ăn, và cũng có người đã đi xa cần chỗ để thư.",
+      "choices": [
+        {
+          "label": "Dành bàn cho một bữa ăn chung mỗi tuần",
+          "text": "Maren ghi mỗi người mang gì lên tấm bảng. Hôm thiếu thức ăn, có người mang đến ghế và ở lại giúp rửa bát.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_home_meal"
+            ]
+          },
+          "moment": "Bắt đầu bữa tối dưới mái hiên"
+        },
+        {
+          "label": "Dành bàn để nhận thư người đi xa gửi về",
+          "text": "Bạn chia khe đựng thư theo ngõ. Maren đi báo lần đầu khi thấy tên một nhà đã đợi cả ba mùa.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_home_letters"
+            ]
+          },
+          "moment": "Mở bàn gửi thư cho người đi xa"
+        }
+      ],
+      "minAge": 20,
+      "npcs": [
+        {
+          "name": "Maren",
+          "race": "Human",
+          "position": "người giữ giếng"
+        }
+      ]
+    },
+    {
+      "id": "life_home_meal_return",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_home_meal"
+        ]
+      },
+      "text": "Một người từng ăn bữa đầu dưới mái hiên nay mang tới cái nồi đủ cho hai hàng ghế. Maren hỏi có chia việc cho những người mới đến hay dùng phần góp để thuê một người giữ bếp lâu dài.",
+      "choices": [
+        {
+          "label": "Để người mới tự chọn việc họ có thể làm",
+          "text": "Người mang nồi ở lại gọt rau. Người tới trễ nhất nhận việc mang bát tới cho một nhà vắng.",
+          "effects": {
+            "joy": 5
+          },
+          "moment": "Truyền cách giữ bữa chung cho người mới",
+          "epilogue": "Tối nào nồi đầy, người đến ăn chọn được một việc vừa sức rồi ngồi vào bàn."
+        },
+        {
+          "label": "Trả công người giữ bếp và để bữa ăn mở cho tất cả",
+          "text": "Maren ghi tiền củi và tiền công trên hai dòng riêng. Người giữ bếp để một bát ở đầu bàn cho khách đến sau.",
+          "effects": {
+            "wealth": -3,
+            "fame": 3
+          },
+          "moment": "Giữ bữa chung bằng một ca bếp có trả công",
+          "epilogue": "Người giữ bếp vẫn múc thêm một bát vào cuối buổi. Nồi đầu tiên do bạn cùng Maren giữ lửa."
+        }
+      ],
+      "after": {
+        "id": "life_home_table",
+        "years": 5
+      }
+    },
+    {
+      "id": "life_home_letters_return",
+      "races": [
+        "human",
+        "beastman"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "flags": [
+          "life_home_letters"
+        ]
+      },
+      "text": "Maren tìm thấy dưới khe một lá thư được trả lại nhiều lần. Căn nhà ghi ngoài bì đã đổi chủ. Hàng xóm còn nhớ người nhận từng lui tới bàn thư.",
+      "choices": [
+        {
+          "label": "Nhờ các nhà quanh giếng lần theo tin người nhận",
+          "text": "Maren giữ lá thư nguyên niêm. Đến ngày người nhận tới, họ nhận ra nét tay mình đã quên.",
+          "effects": {
+            "joy": 5
+          },
+          "moment": "Tìm được người nhận lá thư đi lạc",
+          "epilogue": "Có những lá thư đi xa hơn người gửi tưởng. Lá cuối cùng bạn giữ đã tìm về đúng tay."
+        },
+        {
+          "label": "Cất thư niêm kín và mở sổ ghi địa chỉ mới",
+          "text": "Người đầu tiên tới ghi lại tên của cả nhà. Maren để một ngăn riêng cho thư đợi chủ.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Mở sổ cho những nhà đã chuyển đi",
+          "epilogue": "Những người dọn đi để lại địa chỉ dưới mái hiên. Thư cũ vẫn có một nơi để đợi."
+        }
+      ],
+      "after": {
+        "id": "life_home_table",
+        "years": 5
+      }
+    }
+  ]
+}

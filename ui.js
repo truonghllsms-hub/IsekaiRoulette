@@ -28,7 +28,9 @@
   };
 
   function archiveLife() {
-    if(c&&!c.alive&&!c.historySaved){c.historySaved=store.add({name:c.name,race:E.raceTitle(c),age:c.age});}
+    if (!c || c.alive || c.historySaved) return;
+    const scenes = [...new Set(c.used.filter(id => !id.startsWith("quest:")))].slice(0, 128);
+    c.historySaved = store.add({name:c.name, race:E.raceTitle(c), raceId:c.race.id, age:c.age, scenes});
   }
   function persistActive() {
     if(!c)return;
@@ -399,6 +401,8 @@
 
   function startLife() {
     c = E.createCharacter(D);
+    const sameRace = store.get().filter(life => life.raceId === c.race.id && Array.isArray(life.scenes));
+    c.recentScenes = [...new Set(sameRace.slice(0, 2).flatMap(life => life.scenes.filter(id => typeof id === "string")))];
     sessionPhase="reveal";
     renderReveal();
     persistActive();
@@ -518,6 +522,13 @@
     bar.innerHTML = "";
     if (!c.alive || c.pending) return;
     const opts = E.focusOptions(c, D);
+    if (E.promotionPaused(c) && !c.captive) {
+      const resume = document.createElement("button");
+      resume.className = "chip";
+      resume.textContent = "Đăng ký thử thăng bậc lại";
+      resume.onclick = () => { E.resumePromotion(c); render(); };
+      bar.appendChild(resume);
+    }
     if (opts.length < 2) return;
     bar.appendChild(document.createTextNode("Việc chính:"));
     for (const f of opts) {

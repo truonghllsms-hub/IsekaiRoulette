@@ -54,8 +54,12 @@
   {
     "id": "health_elf_soul_exhaustion",
     "kind": "health",
-    "races": ["elf"],
-    "stages": ["elder"],
+    "races": [
+      "elf"
+    ],
+    "stages": [
+      "elder"
+    ],
     "text": "Hồn lực cạn kiệt sau ngàn năm che chở rừng già, thân xác bạn tan biến thành những đốm sáng tinh khôi hòa vào rễ Cây Thế Giới."
   },
   {
@@ -149,7 +153,13 @@
     "races": [
       "dragon"
     ],
-    "text": "Lõi rồng trong lồng ngực bạn nứt vỡ sau hàng nghìn năm gồng gánh ma lực. Ngọn lửa trong mắt bạn lụi dần, và ngọn núi bạn nằm nguội lạnh lần đầu tiên sau vạn năm."
+    "text": "Lõi rồng trong lồng ngực bạn nứt vỡ sau hàng nghìn năm gồng gánh ma lực. Ngọn lửa trong mắt bạn lụi dần, và ngọn núi bạn nằm nguội lạnh lần đầu tiên sau vạn năm.",
+    "stages": [
+      "adult",
+      "middle",
+      "elder",
+      "ancient"
+    ]
   },
   {
     "id": "health_dragon_1",
@@ -157,7 +167,13 @@
     "races": [
       "dragon"
     ],
-    "text": "Ma lực nguyên tố cạn kiệt như mạch nước ngầm khô hạn. Thân thể khổng lồ của bạn hóa đá ngay trên đống vàng, thành một ngọn đồi mới cho thế gian đặt tên."
+    "text": "Ma lực nguyên tố cạn kiệt như mạch nước ngầm khô hạn. Thân thể khổng lồ của bạn hóa đá ngay trên đống vàng, thành một ngọn đồi mới cho thế gian đặt tên.",
+    "stages": [
+      "adult",
+      "middle",
+      "elder",
+      "ancient"
+    ]
   },
   {
     "id": "health_dragon_2",
@@ -165,7 +181,17 @@
     "races": [
       "dragon"
     ],
-    "text": "Thiên kiếp giáng xuống khi bạn chạm ngưỡng thăng thiên. Chín đạo lôi đình xé toạc đôi cánh, và tiếng gầm cuối cùng của bạn vang vọng khắp Dãy Núi Răng Cưa."
+    "text": "Những cổ ngữ trên vảy sáng rực lần cuối. Bạn gọi luồng long lực về để kết thành hình hài Long Thần. Ở nét cuối cùng, ánh sáng xuyên qua cánh và ngọn lửa trong lồng ngực tắt hẳn.",
+    "stages": [
+      "elder",
+      "ancient"
+    ],
+    "require": {
+      "flags": [
+        "evo_sign_god"
+      ],
+      "form": "none"
+    }
   },
   {
     "id": "violent_dragon_3",
@@ -173,7 +199,13 @@
     "races": [
       "dragon"
     ],
-    "text": "Một liên minh Đồ Long dũng giả mang thánh kiếm và trận pháp phong ấn vây công hang ổ. Bạn kéo theo nửa đạo quân xuống mồ trước khi lưỡi thánh kiếm xuyên qua tim."
+    "text": "Một liên minh Đồ Long dũng giả mang thánh kiếm và trận pháp phong ấn vây công hang ổ. Bạn kéo theo nửa đạo quân xuống mồ trước khi lưỡi thánh kiếm xuyên qua tim.",
+    "stages": [
+      "adult",
+      "middle",
+      "elder",
+      "ancient"
+    ]
   },
   {
     "id": "violent_dragon_4",
@@ -181,7 +213,13 @@
     "races": [
       "dragon"
     ],
-    "text": "Trận chiến tranh giành lãnh thổ với một Cổ Long khác kéo dài bảy ngày bảy đêm. Bầu trời bốc cháy, và đến bình minh ngày thứ tám, chỉ một con rồng còn bay được: không phải bạn."
+    "text": "Trận chiến tranh giành lãnh thổ với một Cổ Long khác kéo dài bảy ngày bảy đêm. Bầu trời bốc cháy, và đến bình minh ngày thứ tám, chỉ một con rồng còn bay được: không phải bạn.",
+    "stages": [
+      "adult",
+      "middle",
+      "elder",
+      "ancient"
+    ]
   },
   {
     "id": "violent_dragon_5",
@@ -189,7 +227,13 @@
     "races": [
       "dragon"
     ],
-    "text": "Giáo hội Thánh Quang hiến tế cả một thành để kích hoạt trận phong ấn cổ. Xiềng xích ánh sáng siết chặt bạn xuống lòng đất, và giấc ngủ ấy không có ngày tỉnh lại."
+    "text": "Giáo hội Thánh Quang hiến tế cả một thành để kích hoạt trận phong ấn cổ. Xiềng xích ánh sáng siết chặt bạn xuống lòng đất, và giấc ngủ ấy không có ngày tỉnh lại.",
+    "stages": [
+      "adult",
+      "middle",
+      "elder",
+      "ancient"
+    ]
   },
   {
     "id": "old_dragon_6",
@@ -326,5 +370,101 @@
       "vampire"
     ],
     "text": "Sau {age} năm sống trong bóng đêm, bạn tự bước ra đón bình minh lần cuối. Ánh nắng đầu tiên sau nhiều thế kỷ ấm hơn bạn tưởng."
+  },
+  {
+    "id": "dragon_young_forest",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_forest"
+    },
+    "text": "Vòm lá vẫn giữ sương. Bạn vùi mõm vào đám rêu để tìm chút ma lực thân thuộc. Sáng hôm sau rêu đã phủ lên đôi cánh còn mỏng."
+  },
+  {
+    "id": "dragon_young_ice",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_ice"
+    },
+    "text": "Hơi ấm cuối cùng tan khỏi lớp vảy non. Trong hốc băng nơi bạn tìm về nghỉ, tinh thể dần khép kín quanh dấu móng nhỏ."
+  },
+  {
+    "id": "dragon_young_inferno",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_inferno"
+    },
+    "text": "Bạn nằm sát một đường hơi ấm trên nền đá núi. Khi vết nứt nguội đi, đôi cánh nhỏ cũng thôi phập phồng."
+  },
+  {
+    "id": "dragon_young_stolen",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_stolen"
+    },
+    "text": "Bạn nhớ tiếng gõ từng vọng qua vỏ trứng trong chuyến đi năm xưa. Hơi thở yếu dần đến khi bạn chẳng còn sức gõ móng đáp lại."
+  },
+  {
+    "id": "dragon_young_half",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_half"
+    },
+    "text": "Hai luồng ma lực trong lớp vảy non lại lệch nhịp. Lần này bạn ngủ thiếp đi trước khi chúng tìm được nhau."
+  },
+  {
+    "id": "dragon_young_abyss",
+    "kind": "health",
+    "races": [
+      "dragon"
+    ],
+    "stages": [
+      "infant",
+      "child",
+      "teen"
+    ],
+    "require": {
+      "origin": "dragon_origin_abyss"
+    },
+    "text": "Lòng đất vang một nhịp trầm như ngày vỏ trứng nứt. Bạn khẽ nghiêng đầu nghe rồi nằm yên trong bóng tối."
   }
 ]

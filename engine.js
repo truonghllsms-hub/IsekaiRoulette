@@ -150,6 +150,19 @@
   function rankNames(c, j) {
     return c.gender === "female" && j.ranksF ? j.ranksF : j.ranks;
   }
+  function promotionPaused(c) {
+    return !!c.job && c.job.settledRank === c.job.rank;
+  }
+
+  function resumePromotion(c) {
+    if (!c.alive || c.pending || c.captive || !promotionPaused(c)) return false;
+    delete c.job.settledRank;
+    delete c.job.deferrals;
+    c.nextPromo = c.age;
+    c.nextPromoClick = c.clicks;
+    return true;
+  }
+
   function jobProgress(c, data) {
     const j = jobDef(c, data);
     if (!j || !c.job) return null;
@@ -157,7 +170,7 @@
     const maxed = c.job.rank >= j.ranks.length - 1;
     const target = maxed ? null : j.promoXp[c.job.rank];
     const waiting = c.age < (c.nextPromo || 0) || c.clicks < (c.nextPromoClick || 0);
-    const status = maxed ? "Đã đạt bậc cao nhất" : c.captive ? "Tạm dừng thăng tiến khi bị giam" : xp < target ? "Đang tích lũy công trạng" : waiting ? "Đủ XP · Đang làm quen bậc mới" : "Đủ XP · Chờ cơ hội thăng bậc";
+    const status = maxed ? "Đã đạt bậc cao nhất" : c.captive ? "Tạm dừng thăng tiến khi bị giam" : promotionPaused(c) ? "Đã chọn giữ bậc hiện tại" : xp < target ? "Đang tích lũy công trạng" : waiting ? "Đủ XP · Đang làm quen bậc mới" : "Đủ XP · Chờ cơ hội thăng bậc";
     return { xp, target, maxed, status, ratio: maxed ? 1 : Math.min(1, xp / target) };
   }
 
@@ -182,11 +195,7 @@
       c.fallen=c.fallen||[];
       const old=c.fallen.find(x=>x.name===m.name);
       if(old)Object.assign(old,{...m,at:old.at??at,alive:false});else c.fallen.push({...m,at,alive:false});
-      if(c.spouse?.name===m.name){
-        c.familyHistory=(c.familyHistory||[]).concat({...c.spouse,alive:false,diedAt:at,relation:'spouse'});
-        c.formerSpouses=(c.formerSpouses||[]).concat(m.name);c.spouse=null;
-        if(!c.flags.includes('bereaved_spouse'))c.flags.push('bereaved_spouse');
-      }
+      if(c.spouse?.name===m.name) recordSpouseDeath(c, at);
       if(c.ctx?.partner?.name===m.name)c.ctx.partner.alive=false;
     }
     c.party=c.party.filter(m=>m.alive || m.left);
@@ -412,6 +421,7 @@
         rank: j ? rankNames(c, j)[c.job.rank] : "",
         guild: data && c.guild ? orgRankName(c, data) : "",
         spouse: c.spouse ? c.spouse.name : ctx.partner ? ctx.partner.name : "người ấy",
+        rememberedSpouse: c.trackedSpouse?.name || "người ấy",
         quest: ctx.quest ? ctx.quest.name : "",
         father: parentName(c, "father"),
         mother: parentName(c, "mother"),
@@ -630,8 +640,8 @@
     const race = raceId ? data.races.find((r) => r.id === raceId) : weightedPick(data.races, rng);
     // some races come in several forms (Beastman: cat, dog, wolf…): pick one first, it decides origins and events
     const subtype = race.subtypes && race.subtypes.length ? weightedPick(race.subtypes, rng) : null;
-    const raceOrigins = data.origins.filter((o) => o.races && o.races.includes(race.id) && (!o.subtype || (subtype && o.subtype === subtype.id)));
-    const pool = raceOrigins.length ? raceOrigins : data.origins.filter((o) => !o.races || !o.races.length);
+    const raceOrigins = data.origins.filter((o) => !o.retired && o.races && o.races.includes(race.id) && (!o.subtype || (subtype && o.subtype === subtype.id)));
+    const pool = raceOrigins.length ? raceOrigins : data.origins.filter((o) => !o.retired && (!o.races || !o.races.length));
     const origin = weightedPick(pool, rng);
 
     // some races are only ever played as one gender (race.gender in data/races.json)
@@ -714,7 +724,7 @@
     c.minions = [];
     const st = storyOf(c, data);
     const arc = st && st.arcs && st.arcs[origin.id];
-    if (arc && arc.opening && castTextPresent(c, arc.opening) && (!c.captive || !castRolesIn(arc.opening).length)) pushLog(c, "story", storyText(c, data, arc.opening));
+    if (arc && !arc.directionRequired && arc.opening && castTextPresent(c, arc.opening) && (!c.captive || !castRolesIn(arc.opening).length)) pushLog(c, "story", storyText(c, data, arc.opening));
     return c;
   }
 
@@ -730,8 +740,11 @@
     return entry;
   }
 
-  function addMoment(c, text, data) {
-    if (text) c.moments.push({ age: c.age, text: fmt(text, c, null, data) });
+  function addMoment(c, text, data, eventId) {
+    if (!text) return;
+    const moment = { age: c.age, text: fmt(text, c, null, data) };
+    if (eventId) moment.eventId = eventId;
+    c.moments.push(moment);
   }
 
   // ---------- the story layer: recurring cast, bands, minions ----------
@@ -928,7 +941,7 @@
   };
   function familyRace(c, p, data) {
     const text = typeof p?.race === "object" ? p.race.id : String(p?.race || "").split(/[(/]/)[0].trim();
-    return data.races.find(r => r.id === p?.raceId || r.id === text || r.name.toLowerCase() === text.toLowerCase()) || c.race;
+    return data.races.find(r => r.id === p?.raceId || r.id === text || (r.name.toLowerCase() === text.toLowerCase() || text.toLowerCase().startsWith(r.name.toLowerCase() + " tộc "))) || c.race;
   }
   function familyCount(c) { return c.totalChildren ?? ((c.children||[]).length+(c.familyHistory||[]).filter(p=>p.relation==="child").length+(c.lostChildren||0)); }
   function livingChildren(c) { return (c.children || []).filter(k => k.alive !== false && k.kind !== "egg"); }
@@ -947,21 +960,33 @@
     if (!child && p.oldAt == null && p.maxAge != null) p.oldAt = p.since + Math.max(1,p.maxAge*0.8-p.ageAtJoin);
     p.age = Math.max(0,child ? c.age-p.born : p.ageAtJoin+c.age-p.since);
   }
+  function recordSpouseDeath(c, at) {
+    const spouse = c.spouse;
+    spouse.alive = false;
+    spouse.diedAt = at;
+    c.familyHistory = (c.familyHistory || []).concat({...spouse, relation:"spouse"});
+    c.formerSpouses = (c.formerSpouses || []).concat(spouse.name);
+    for (const member of c.party || []) if (member.name === spouse.name) {
+      member.alive = false;
+      member.diedAt = at;
+      member.spouse = false;
+      const actor = c.cast?.[member.cast];
+      if (actor && actor.name === spouse.name) { actor.alive = false; actor.diedAt = at; }
+    }
+    if (c.ctx?.partner?.name === spouse.name) c.ctx.partner.alive = false;
+    if (!c.flags.includes("bereaved_spouse")) c.flags.push("bereaved_spouse");
+    c.spouse = null;
+  }
   function familyTick(c, data, rng) {
     for(const p of c.party||[]) if(p.alive&&!p.left&&!p.spouse&&p.since!=null){const race=familyRace(c,p,data);if(race.lifespan&&race.id!==c.race.id&&(!c.race.lifespan||c.race.lifespan[1]>=race.lifespan[1]*2))p.mortalDueAt=p.since+race.lifespan[1]*0.5;}
     const spouse=c.spouse;
     if (spouse) {
       initRelative(c,spouse,data,rng);
       if (spouse.dieAt != null && c.age >= spouse.dieAt) {
-        spouse.alive=false;spouse.diedAt=spouse.dieAt;
-        c.familyHistory=(c.familyHistory||[]).concat({...spouse,relation:"spouse"});
-        c.formerSpouses=(c.formerSpouses||[]).concat(spouse.name);
-        for (const p of c.party || []) if (p.name===spouse.name) { p.alive=false;p.diedAt=spouse.diedAt;p.spouse=false; }
-        if (c.ctx?.partner?.name === spouse.name) c.ctx.partner.alive=false;
+        recordSpouseDeath(c, spouse.dieAt);
         const body=MORTAL_BODY_END[spouse.raceId];
         pushLog(c,"loss",body ? body(spouse.name) : `${spouse.name}, người bạn đời ${spouse.race} của bạn, đã đi hết tuổi thọ. Bạn giữ lại kỷ vật của họ, còn năm tháng vẫn tiếp tục trôi.`);
-        addMoment(c,`Tiễn biệt bạn đời ${spouse.name}`,data);c.bars.joy=clamp(c.bars.joy-18,0,100);c.spouse=null;
-        if (!c.flags.includes("bereaved_spouse")) c.flags.push("bereaved_spouse");
+        addMoment(c,`Tiễn biệt bạn đời ${spouse.name}`,data);c.bars.joy=clamp(c.bars.joy-18,0,100);
       } else if (spouse.oldAt != null && c.age>=spouse.oldAt && !spouse.oldWarning) {
         spouse.oldWarning=true;pushLog(c,"story",`${spouse.name} đã bước vào những năm cuối của đời ${spouse.race}. Bạn nhận ra thời gian hai người còn có bên nhau không dài như mình từng nghĩ.`);
       }
@@ -1290,9 +1315,10 @@
     let open = opens[arcKey];
     if (!open && st.bioMap && st.bioMap[arcKey]) { const k = Object.keys(opens).find((x) => x.includes(st.bioMap[arcKey])); if (k) open = opens[k]; }
     if (!open) { const k = Object.keys(opens).find((x) => /mồ côi|cha mẹ còn/.test(x) && storyCond(c, data, x)); if (k) open = opens[k]; }
+    const arc = st.arcs && st.arcs[c.origin.id];
+    if (arc?.directionRequired && !c.used.includes(`human_arc_${arc.id}_1`)) open = c.origin.text;
     // no opening written for this birth: still say where the life began
     out.push(open || `Cuộc đời bạn bắt đầu với xuất thân “${c.origin.name}”${c.parents && c.parents.father && c.parents.mother && !c.parents.father.alive && !c.parents.mother.alive && c.parents.father.status === "dead" ? ", không cha không mẹ" : ""}.`);
-    const arc = st.arcs && st.arcs[c.origin.id];
     const ending = arc && arc.endings.find((e) => e.flags.some((f) => c.flags.includes(f)));
     if (ending) out.push(ending.text);
     // a line about the people of this life
@@ -1424,6 +1450,10 @@
       const to = c.guild.rank + eff.orgRankUp;
       setOrgRank(c, data, eff.orgRankUp > 0 ? Math.max(c.guild.rank, Math.min(cap, to)) : to);
     }
+    if (eff.spouseDies && c.spouse) {
+      addMoment(c, `Tiễn biệt bạn đời ${c.spouse.name}`, data);
+      recordSpouseDeath(c, c.age);
+    }
     if (eff.loseSpouse && c.spouse) {
       c.formerSpouses = (c.formerSpouses || []).concat(c.spouse.name);
       c.spouse = null;
@@ -1517,7 +1547,8 @@
       if (p && p.alive) {
         p.alive = false;
         p.status = "dead";
-        addMoment(c, `${w === "father" ? "Cha" : "Mẹ"} qua đời`, data);
+        const relation = w === 'maker' ? (p.name || 'Người tạo ra bạn') : w === 'father' ? 'Cha' : 'Mẹ';
+        addMoment(c, relation + ' qua đời', data);
       }
     }
     if (eff.demote && c.job) {
@@ -1534,8 +1565,8 @@
       if (idx >= 0) setOrgRank(c, data, idx);
     }
     if (eff.orgRank != null && c.guild) setOrgRank(c, data, eff.orgRank);
-    if (eff.marry && !c.spouse) {
-      const p = (c.ctx && c.ctx.partner) || makePartner(c, data, rng);
+    if ((eff.marry || eff.marryMember) && !c.spouse) {
+      const p = eff.marryMember ? aliveParty(c).find(m => m.name === eff.marryMember && m.band === c.band?.id) : (c.ctx && c.ctx.partner) || makePartner(c, data, rng);
       if (marry(c, p, data, rng)) {
         // whoever you marry is named and told, so later scenes about them are not about a stranger
         const last = c.log[c.log.length - 1];
@@ -1550,14 +1581,7 @@
       k.lost = c.age;
     }
     if (eff.evolve) evolve(c, data, eff.evolve);
-    if (eff.era && data.eras) {
-      const e = data.eras.find((x) => x.id === eff.era);
-      if (e && (!c.era || c.era.id !== e.id)) {
-        c.era = e;
-        c.eraUntil = c.age + randInt(rng, 30, 120) * Math.max(1, yearScale(c.race) / 2);
-        pushLog(c, "era", e.change);
-      }
-    }
+    if (eff.era) changeEra(c, data.eras?.find((e) => e.id === eff.era), rng);
     if (eff.focus) c.focus = eff.focus;
     archiveDeadParty(c);
   }
@@ -1570,6 +1594,19 @@
     if (k in c.bars) return c.bars[k];
     if (k === "fame") return c.fame;
     return 0;
+  }
+
+  function changeEra(c, era, rng) {
+    if (!era || c.era?.id === era.id) return;
+    if (c.era) c.eraChangedAt = c.age;
+    c.era = era;
+    c.eraUntil = c.age + randInt(rng, 30, 120) * Math.max(1, yearScale(c.race) / 2);
+    pushLog(c, "era", era.change);
+  }
+
+  function hasBandMember(c, name) {
+    if (!c.band || c.band.leaderGone === name || wasCompanionKilled(c, name)) return false;
+    return c.band.leaderName === name || c.party.some((p) => p.name === name && p.alive && !p.left);
   }
 
   function meets(c, req, data) {
@@ -1590,6 +1627,8 @@
     if (req.flags && !req.flags.every((f) => c.flags.includes(f))) return false;
     if (req.anyFlags && !req.anyFlags.some((f) => c.flags.includes(f))) return false;
     if (req.notFlags && req.notFlags.some((f) => c.flags.includes(f))) return false;
+    if (req.notSeen && req.notSeen.some((id) => c.used.includes(id))) return false;
+    if (req.era && ![].concat(req.era).includes(c.era?.id)) return false;
     if (req.gender && req.gender !== c.gender) return false;
     if (req.job != null) {
       const jobs = [].concat(req.job);
@@ -1597,6 +1636,7 @@
       else if (jobs.includes("any")) { if (!c.job) return false; }
       else if (!c.job || !jobs.includes(c.job.id)) return false;
     }
+    if (req.pastJob && !c.pastJobs?.some((job) => job.id === req.pastJob)) return false;
     if (req.jobRank != null && (!c.job || c.job.rank < req.jobRank)) return false;
     if (req.jobRankMax != null && (!c.job || c.job.rank > req.jobRankMax)) return false;
     if (req.guild === true && !c.guild) return false;
@@ -1608,6 +1648,15 @@
     if (req.allyTrait && !aliveParty(c).some((m) => m.trait === req.allyTrait)) return false;
     if (req.spouse === true && !c.spouse) return false;
     if (req.spouse === false && c.spouse) return false;
+    if (req.spouseRace && (!c.spouse || familyRace(c, c.spouse, data).id !== req.spouseRace)) return false;
+    if (req.trackedSpouse) {
+      const tracked = c.trackedSpouse;
+      const matches = (spouse) => tracked && spouse?.name === tracked.name && spouse.since === tracked.since;
+      if (!tracked) return false;
+      const died = c.familyHistory?.some(p => p.relation === "spouse" && p.diedAt != null && matches(p));
+      const status = matches(c.spouse) ? "living" : died ? "bereaved" : "absent";
+      if (req.trackedSpouse !== status) return false;
+    }
     if (req.children != null && livingChildren(c).length < req.children) return false;
     if (req.noChildren && livingChildren(c).length) return false;
     if (req.focus && !(c.focus && [].concat(req.focus).includes(c.focus))) return false;
@@ -1625,7 +1674,8 @@
     if (req.makerAlive != null && !!(c.parents && c.parents.maker && c.parents.maker.alive) !== req.makerAlive) return false;
     if (req.cast && !(c.cast && Object.values(c.cast).some((x) => x.kind === req.cast))) return false;
     if (req.castAlive && !(c.cast && c.cast[req.castAlive] && c.cast[req.castAlive].alive && !c.cast[req.castAlive].left)) return false;
-    if (req.origin && c.origin.id !== req.origin) return false;
+    if (req.origin && ![].concat(req.origin).includes(c.origin.id)) return false;
+    if (req.steadyJob && !promotionPaused(c)) return false;
     if (req.noBand && c.band) return false;
     if (req.bandLead && !(c.band && c.band.lead)) return false;
     if (req.bandLead === false && c.band && c.band.lead) return false;
@@ -1633,7 +1683,8 @@
     if(req.band===true&&!c.band)return false;
     if(req.band===false&&c.band)return false;
     if(typeof req.band==='string'&&c.band?.id!==req.band)return false;
-    if (req.bandMember && !(c.band && (c.band.leaderName === req.bandMember || c.party.some((m) => m.name === req.bandMember && m.alive && !m.left)))) return false;
+    if (req.bandMember && !hasBandMember(c, req.bandMember)) return false;
+    if (req.notBandMember && hasBandMember(c, req.notBandMember)) return false;
     if (req.minionOk && !((c.band && c.band.lead) || (c.guild && c.guild.rank >= 2) || c.form)) return false;
     if (req.minions && !(c.minions && c.minions.length >= req.minions)) return false;
     if (req.form !== undefined) {
@@ -1679,16 +1730,27 @@
     c.pending=null;c.ctx=null;
     pushLog(c,'story','Bạn tạm gác chuyện của tổ đội để an dưỡng. Mạch chuyện vẫn chờ khi bạn sẵn sàng trở lại.');return true;
   }
+  function contextualEventText(e, c, data) {
+    return e.contextText?.find((line) => meets(c, line.require, data))?.text || e.text;
+  }
+
   function eligible(e, c, stageId, data) {
+    if (promotionPaused(c) && e.id?.startsWith('slime_evo_')) return false;
+    if (e.eraTransition && (c.eraChangedAt == null || (c.eventLast?.[e.id] ?? -Infinity) >= c.eraChangedAt)) return false;
+    if (e.after) {
+      const previousAge = c.eventLast?.[e.after.id];
+      if (previousAge == null || c.age - previousAge < e.after.years) return false;
+    }
     if(restingFromGroup(c,e))return false;
     if(asexualLife(c)&&(romanceOnly(e)||e.require?.spouse===true||/\{spouse\}/.test(sceneText(e))))return false;
     if(c.focus==='rest' && (createsParty(e)||/_party_party_[a-z]_join$|_band_band_[a-z]_1$|_recruit_/.test(e.id)))return false;
-    if(unavailableCompanion(c,e.text) || unavailableCompanion(c,e.result) || (e.variants||[]).some(t=>unavailableCompanion(c,t)))return false;
+    const text = contextualEventText(e, c, data);
+    if(unavailableCompanion(c,text) || unavailableCompanion(c,e.result) || (e.variants||[]).some(t=>unavailableCompanion(c,t)))return false;
     if (e.cooldownYears && c.eventLast?.[e.id] != null && c.age-c.eventLast[e.id]<e.cooldownYears) return false;
     if (e.epoch && c.epoch?.recent?.includes(e.id)) return false;
     if (!castSceneFits(c, data, e)) return false;
     const choices = choicesOf(e);
-    if (choices.length && !choices.some(ch => castChoiceFits(c, data, ch, e) && !unavailableCompanion(c,ch))) return false;
+    if (choices.length && !choices.some(ch => meets(c, ch.require, data) && castChoiceFits(c, data, ch, e) && !unavailableCompanion(c,ch))) return false;
     if (eventHasChild(e) && !c.race.genderless && c.race.id!=="high_demon" && !canHaveChild(c) && !(matingEvent(e) && oppositeGender(c.gender))) return false;
     if (!c.race.genderless && c.spouse && !canHaveChild(c) && /\{spouse\}/.test(e.text || "") && /mang thai|sinh hạ|sinh con|ấp nở/.test(e.text || "")) return false;
     if (e.races && e.races.length && !e.races.includes(c.race.id)) return false;
@@ -1699,8 +1761,9 @@
     if (e.minAge != null && c.age < e.minAge) return false;
     if (e.maxAge != null && c.age > e.maxAge) return false;
     if (e.once !== false && c.used.includes(e.id)) return false;
+    if (e.uniqueVariants && c.used.filter((id) => id === e.id).length >= e.variants.length) return false;
     if (e.focus && !(c.focus && e.focus.includes(c.focus))) return false;
-    if (!implicitOk(e, c, data)) return false;
+    if (!implicitOk(text === e.text ? e : {...e, text}, c, data)) return false;
     return meets(c, e.require, data);
   }
 
@@ -1885,7 +1948,7 @@
     if ((st === "infant" || st === "child") && (/uống rượu|nốc cạn|say khướt|say mèm|thanh lâu|kỹ viện|cụng ly/i.test(t) || (c.race.id !== "dwarf" && /quán rượu|tửu quán/i.test(t)))) return false;
     // "your party", "your band": only once there is one
     if (/(?<!\p{L})(tổ đội|băng săn|bầy săn|băng|đội) của bạn(?!\p{L})/iu.test(t) && !c.band && !aliveParty(c).length && !r.band && !r.bandLead && !r.party) return false;
-    const captiveContext = c.captive && (r.captiveKinds || []).includes(c.captive.kind);
+    const captiveContext = c.captive && (e.eraTransition || (r.captiveKinds || []).includes(c.captive.kind));
     if (c.captive && c.captive.temp && !captiveContext && !/_arc_/.test(e.id) && !KEPT_THEME.test(t)) return false;
     // ...and the reverse: a free life does not wake up already in chains
     if (!c.captive && !/_arc_/.test(e.id) && /^(Bị giam|Bị xích|Bị cùm|Bị bắt cóc|Trong phòng giam|Trong ngục|Bị nhốt)|nới lỏng xiềng xích|xiềng xích trên (cổ|tay|chân) bạn/i.test(t) && !(r.flags || r.anyFlags)) return false;
@@ -2155,19 +2218,19 @@
     return false;
   }
 
-  function freshName(c, data, rng, gender) {
+  function freshName(c, data, rng, gender, raceId = c.race.id) {
     const taken = new Set([c.name, ...Object.values(c.cast || {}).map((x) => x.name), ...(c.party || []).map((m) => m.name), ...Object.values(c.parents || {}).map((p) => p && p.name),
       ...(c.children || []).map((k) => k.name), c.spouse && c.spouse.name].filter(Boolean).map((x) => String(x).split(" ")[0]));
     const st = storyOf(c, data);
     for (const b of Object.values((st && st.bands) || {})) for (const m of b.members || []) taken.add(m.name);
-    let name = randomName(data, rng, c.race.id, gender).split(" ")[0];
-    for (let i = 0; i < 20 && nameClash(name, taken); i++) name = randomName(data, rng, c.race.id, gender).split(" ")[0];
+    let name = randomName(data, rng, raceId, gender).split(" ")[0];
+    for (let i = 0; i < 20 && nameClash(name, taken); i++) name = randomName(data, rng, raceId, gender).split(" ")[0];
     return name;
   }
 
-  function makePartner(c, data, rng) {
+  function makePartner(c, data, rng, raceId = c.race.id) {
     const g = c.gender === "male" ? "female" : c.gender === "female" ? "male" : null;
-    return { name: freshName(c, data, rng, g), race: c.race.name, gender: g };
+    return { name: freshName(c, data, rng, g, raceId), race: data.races.find(r => r.id === raceId)?.name || c.race.name, raceId, gender: g };
   }
 
   const oppositeGender = (gender) => gender === "male" ? "female" : gender === "female" ? "male" : null;
@@ -2382,7 +2445,7 @@
     const st = currentStage(c).id;
     const pool = data.deaths.filter(
       (d) =>
-        d.kind === kind &&
+        d.kind === kind && meets(c, d.require, data) &&
         (!d.races || !d.races.length || d.races.includes(c.race.id)) &&
         (!d.stages || !d.stages.length || d.stages.includes(st))
     );
@@ -2550,7 +2613,7 @@
     const tries = (c.promoTries[key] = (c.promoTries[key] || 0) + 1);
     let text = fmt(j.promo[r], c, { next }, data);
     if (tries > 1) text = text.replace(/^Thử thách để trở thành ([^:]+): /, (m0, who) => pick(rng, [`Cơ hội trở thành ${who} lại đến, vẫn là thử thách cũ: `, `Lần thử thứ ${tries} để trở thành ${who}. Thử thách vẫn vậy: `, `Bạn lại đứng trước thử thách để trở thành ${who}: `]));
-    scene(c, "promotion", text, [
+    const choices = [
       {
         label: s.try,
         check: { stat: (j.promoStat && j.promoStat[r]) || j.stat, target: j.promoTarget[r] },
@@ -2558,7 +2621,12 @@
         fail: { text: fmt(pick(rng, s.fail), c, null, data), effects: { joy: -8 }, act: { type: "promoteFail" } },
       },
       { label: s.wait, text: fmt(s.waitText, c, null, data), act: { type: "promoteWait" } },
-    ]);
+    ];
+    if (c.job.deferrals?.rank === r && c.job.deferrals.count >= 2) {
+      const label = c.race.id === 'slime' ? 'Giữ hình thái hiện tại' : 'Ở lại bậc nghề hiện tại';
+      choices.push({label, text:'Bạn xin rút tên khỏi những kỳ thử sắp tới. Khi muốn dự thi lại, bạn có thể tự ghi tên.', act:{type:'settleRank'}, moment:label});
+    }
+    scene(c, "promotion", text, choices);
   }
 
   function recruitScene(c, data, rng) {
@@ -2729,7 +2797,7 @@
     }
     const j = jobDef(c, data);
     if (j && careerQuestScene(c, data, rng)) return true;
-    if (j && c.job.rank < j.ranks.length - 1 && c.job.xp >= j.promoXp[c.job.rank] && c.age >= (c.nextPromo || 0) && c.clicks >= (c.nextPromoClick || 0)) {
+    if (j && !promotionPaused(c) && c.job.rank < j.ranks.length - 1 && c.job.xp >= j.promoXp[c.job.rank] && c.age >= (c.nextPromo || 0) && c.clicks >= (c.nextPromoClick || 0)) {
       promotionScene(c, data, rng);
       return true;
     }
@@ -2790,7 +2858,16 @@
 
   // ---------- random events ----------
   function resolveEvent(c, data, e, rng) {
-    if (e.variants?.length) e = {...e,text:pick(rng,e.variants)};
+    if (e.trackSpouse && c.spouse) c.trackedSpouse = {name:c.spouse.name, since:c.spouse.since};
+    if (e.uniqueVariants) {
+      c.eventVariants ||= {};
+      const seen = c.eventVariants[e.id] || [];
+      const remaining = e.variants.map((_, i) => i).filter((i) => !seen.includes(i));
+      const index = pick(rng, remaining);
+      c.eventVariants[e.id] = [...seen, index];
+      e = {...e, text: e.variants[index]};
+    } else if (e.variants?.length) e = {...e,text:pick(rng,e.variants)};
+    else if (e.contextText) e = {...e, text: contextualEventText(e, c, data)};
     groupBridge(c, data, e, rng);
     c.used.push(e.id);
     c.eventLast=c.eventLast||{};c.eventLast[e.id]=c.age;
@@ -2801,7 +2878,7 @@
     const kidFit = childFor(c, e.text || "", data);
     if (kidFit.name) c.ctx.child = kidFit.name;
     // Events about winning a mate name the one being courted.
-    if (!c.spouse && /\{spouse\}/.test(e.text)) c.ctx.partner = makePartner(c, data, rng);
+    if (!c.spouse && (e.partnerRace || /\{spouse\}/.test(e.text))) c.ctx.partner = makePartner(c, data, rng, e.partnerRace);
     if (matingEvent(e) && eventHasChild(e)) c.ctx.partner = makePartner(c, data, rng);
     if ((e.choices && e.choices.length) || e.jobChoices?.length) {
       const open = choicesOf(e)
@@ -2822,6 +2899,13 @@
     c.ctx = null;
   }
 
+  // Past lives influence optional draws without changing which scenes are eligible.
+  function pickOptionalScene(c, pool, rng, weight = (event) => event.weight || 10) {
+    if (pool.length < 2 || !c.recentScenes?.length) return weightedPick(pool, rng, weight);
+    const seen = new Set(c.recentScenes);
+    return weightedPick(pool, rng, (event) => weight(event) * (seen.has(event.id) ? 0.35 : 1));
+  }
+
   // story nodes (arc, cast, band, minion) that can happen now; the oldest thread first
   function storyNode(c, data, rng, stageId) {
     if (!storyOf(c, data)) return null;
@@ -2829,7 +2913,22 @@
     // the thread of one's own origin is the spine of the life: when it is due it usually comes first
     const own = due.filter((e) => /_arc_/.test(e.id));
     if (own.length && rng() < 0.45) return weightedPick(own, rng, (e) => e.weight || 10);
-    return due.length ? weightedPick(due, rng, (e) => e.weight || 10) : null;
+    return due.length ? pickOptionalScene(c, due, rng) : null;
+  }
+
+  const lifeChapterCache = new WeakMap();
+  function pickLifeChapter(c, data, rng, stageId) {
+    let chapters = lifeChapterCache.get(data.events);
+    if (!chapters) {
+      chapters = data.events.filter((e) => e.lifeChapter);
+      lifeChapterCache.set(data.events, chapters);
+    }
+    const due = chapters.filter((e) => eligible(e, c, stageId, data));
+    const mandatory = due.find(e => e.eraTransition);
+    if (mandatory) return mandatory;
+    const continuations = due.filter(e => e.after);
+    if (continuations.length) return weightedPick(continuations, rng, e => e.weight || 10);
+    return due.length ? pickOptionalScene(c, due, rng) : null;
   }
 
   function pickWorkEvent(c, data, rng, stageId) {
@@ -2837,13 +2936,13 @@
     const j=jobDef(c,data);
     const bias=c.focus==='work' ? 0.75 : j?.practiceFocus?.[c.focus] ? 0.3 : 0;
     if(!bias)return null;
-    const own = data.events.filter(e => !e.arc && e.require && [].concat(e.require.job || []).includes(c.job.id) && eligible(e, c, stageId, data));
-    return own.length && rng() < bias ? weightedPick(own, rng, e => e.weight || 10) : null;
+    const own = data.events.filter(e => !e.lifeChapter && !e.arc && e.require && [].concat(e.require.job || []).includes(c.job.id) && eligible(e, c, stageId, data));
+    return own.length && rng() < bias ? pickOptionalScene(c, own, rng) : null;
   }
   function pickEvent(c, data, rng, stageId, workBias = true) {
     const jobEvent = workBias && pickWorkEvent(c, data, rng, stageId);
     if (jobEvent) return jobEvent;
-    let all = data.events.filter((e) => !e.arc && eligible(e, c, stageId, data));
+    let all = data.events.filter((e) => !e.lifeChapter && !e.arc && eligible(e, c, stageId, data));
     if (c.focus === "work" && c.job) {
       const other = all.filter(e => ![].concat(e.require?.job || []).includes(c.job.id));
       // After the 75% roll misses, use a different thread when one exists.
@@ -2852,12 +2951,12 @@
     // what you spend your years on opens its own road: dungeons, study, politics, the martial way,
     // a hermit's lake. A step of that road comes first more often than not.
     const paths = all.filter((e) => e.path);
-    if (paths.length && rng() < (c.focus === "adventure" ? 0.7 : 0.55)) return weightedPick(paths, rng, (e) => e.weight || 10);
+    if (paths.length && rng() < (c.focus === "adventure" ? 0.7 : 0.55)) return pickOptionalScene(c, paths, rng);
     const focused = all.filter((e) => e.focus);
     const general = all.filter((e) => !e.focus);
     // Race-made events (from a pack) are favoured over the old generic pool.
     const pool = focused.length && (rng() < 0.6 || !general.length) ? focused : general;
-    return weightedPick(pool, rng, (e) => (e.weight == null ? 1 : e.weight) * (e.pack ? 3 : 1));
+    return pickOptionalScene(c, pool, rng, (e) => (e.weight == null ? 1 : e.weight) * (e.pack ? 3 : 1));
   }
 
   // ---------- deep time and short lives ----------
@@ -3099,9 +3198,7 @@
 
       if (c.era && c.age >= c.eraUntil) {
         const others = data.eras.filter((x) => x.id !== c.era.id);
-        c.era = weightedPick(others, rng);
-        c.eraUntil = c.age + randInt(rng, 30, 120) * Math.max(1, yearScale(c.race) / 2);
-        pushLog(c, "era", c.era.change);
+        changeEra(c, weightedPick(others, rng), rng);
       }
       if (c.era) applyEffects(c, c.era.perTurn, data, rng, "era");
       fadeFame(c, years);
@@ -3141,9 +3238,9 @@
         } else {
           // a story node whose time has come goes before anything random
           // short lives get a story beat more often, or the threads never meet
-          let node = null;
+          let node = pickLifeChapter(c, data, rng, stageId);
           // A short natural life needs an opportunity before its few adult years run out.
-          if (!c.form && ["goblin","kobold","imp"].includes(c.race.id) && c.age>=3 && c.age<=6 && rng()<0.35) {
+          if (!node && !c.form && ["goblin","kobold","imp"].includes(c.race.id) && c.age>=3 && c.age<=6 && rng()<0.35) {
             const pool=data.events.filter(e=>e.races?.includes(c.race.id)&&(/_evo_/.test(e.id))&&eligible(e,c,stageId,data));
             if(pool.length) node=weightedPick(pool,rng,e=>e.weight||10);
           }
@@ -3187,7 +3284,7 @@
 
       if (c.alive && !c.pending && c.race.pacing?.mode === "epoch" && c.log.length===mark && !c.captive) {
         const pool=data.events.filter(e=>e.epoch&&eligible(e,c,currentStage(c).id,data));
-        if (pool.length) {resolveEvent(c,data,weightedPick(pool,rng),rng);stop=!!c.pending;}
+        if (pool.length) {resolveEvent(c,data,pickOptionalScene(c,pool,rng,e=>e.weight??1),rng);stop=!!c.pending;}
       }
       const produced = c.log.length - mark;
       if (produced > 0) {
@@ -3234,9 +3331,17 @@
         c.nextPromo = c.age + tickYears(c) * (c.race.pacing?.mode==='epoch'?4:1);
         c.nextPromoClick=c.clicks+2;
         break;
+      case "settleRank":
+        if (c.job) c.job.settledRank = c.job.rank;
+        break;
       case "promoteWait":
-        c.nextPromo = c.age + tickYears(c) * (c.race.pacing?.mode==='epoch'?5:1);
-        c.nextPromoClick=c.clicks+2;
+        if (c.job) {
+          if (c.job.deferrals?.rank !== c.job.rank) c.job.deferrals = {rank:c.job.rank, count:0};
+          c.job.deferrals.count++;
+        }
+        const delay = Math.min(8, c.job?.deferrals?.count || 1);
+        c.nextPromo = c.age + tickYears(c) * delay * (c.race.pacing?.mode==='epoch'?5:1);
+        c.nextPromoClick=c.clicks+2*delay;
         break;
       case "boardWait":
         c.nextQuestBoard = c.age + tickYears(c) * 2;
@@ -3300,6 +3405,17 @@
     c.ctx = null;
   }
 
+  function unavailableInPendingScene(c, data, scene) {
+    if (!unavailableCompanion(c, scene.text)) return false;
+    if (scene.kind !== "event" || !meets(c, {trackedSpouse:"bereaved"}, data)) return true;
+    const event = data.events.find(e => e.id === c.ctx?.eventId);
+    const source = event && contextualEventText(event, c, data);
+    if (!source?.includes("{rememberedSpouse}")) return true;
+    // The rendered memory names the deceased. Keep checking other named
+    // companions, including names that came from placeholders in this line.
+    return unavailableCompanion(c, fmt(source, c, {rememberedSpouse:""}, data));
+  }
+
   function choose(c, data, index, rng) {
     rng = rng || Math.random;
     archiveDeadParty(c);
@@ -3312,7 +3428,8 @@
     if ((c.familyHistory||[]).length>beforeFamily && p.kind === "event") {
       const original=data.events.find(e=>e.id===c.ctx?.eventId);
       const goneChild=c.ctx?.child&&!livingChildren(c).some(k=>k.name===c.ctx.child);
-      const goneSpouse=original?.text?.includes("{spouse}")&&!c.spouse;
+      const goneSpouse=(original?.text?.includes("{spouse}") && !c.spouse) ||
+        (original?.require?.trackedSpouse === "living" && !meets(c, original.require, data));
       if(goneChild||goneSpouse){c.pending=null;c.ctx=null;pushLog(c,"story","Lời hẹn cũ khép lại theo cuộc đời người thân. Bạn cất những điều còn dang dở vào ký ức.");return c;}
     }
     if (c.captive && p.kind === "quest" && c.quest) {
@@ -3328,7 +3445,7 @@
     const ch = p.choices[index];
     if (!ch || ch.disabled) return c;
     if(deferRestGroup(c,data))return c;
-    if((c.focus==='rest' && createsParty(ch)) || unavailableCompanion(c,p.text) || (/\{ally(?:Job)?\}/.test((p.text||'')+' '+sceneText(ch))&&!currentAlly(c)) || unavailableCompanion(c,ch)) {
+    if((c.focus==='rest' && createsParty(ch)) || unavailableInPendingScene(c,data,p) || (/\{ally(?:Job)?\}/.test((p.text||'')+' '+sceneText(ch))&&!currentAlly(c)) || unavailableCompanion(c,ch)) {
       c.pending=null;
       if(p.kind==='quest'&&c.quest)finishQuest(c,data,rng,false);
       c.ctx=null;pushLog(c,'story',c.focus==='rest'&&createsParty(ch)?'Bạn đang an dưỡng nên để lời mời lập đội lại cho một dịp khác.':'Người từng cùng bạn bước trên hành trình này đã không còn. Bạn khép lại lời hẹn cũ và chọn hướng đi khác.');return c;
@@ -3366,7 +3483,12 @@
     if (!outcome.death) itemsFromText(c, data, outcome.text);
     runAct(c, data, outcome.act || ch.act, rng);
     const moment = outcome.moment || ch.moment;
-    if (moment) addMoment(c, moment, data);
+    const eventId = p.kind === "event" ? c.ctx?.eventId : undefined;
+    if (moment) addMoment(c, moment, data, eventId);
+    if (outcome.epilogue) {
+      c.storyEpilogue = storyText(c, data, outcome.epilogue);
+      c.storyEndingEvent = eventId;
+    }
 
     if (outcome.death) {
       // In a quest a healer may drag you back from the brink.
@@ -3428,7 +3550,7 @@
       worker: look === "tho" || look === "thuongdan",
     };
     const eps = data.epitaphs.filter((e) => (!e.races || e.races.includes(c.race.id)) && !(e.excludeRaces || []).includes(c.race.id) && (!e.when || WHEN[e.when]));
-    const ep = weightedPick(eps, rng, (e) => e.weight || (e.when || e.races ? 6 : 2));
+    const ep = c.storyEpilogue ? null : weightedPick(eps, rng, (e) => e.weight || (e.when || e.races ? 6 : 2));
     const profile = [];
     if (c.form) profile.push(`Tiến hóa: ${c.form}`);
     if (c.job) profile.push(jobTitle(c, data));
@@ -3477,7 +3599,7 @@
     // the numbers of the life, for the card
     const stats = STAT_KEYS.map((k) => `${STAT_LABEL[k]} ${c.stats[k]}`).join(" · ") + ` · Tài sản ${Math.round(c.bars.wealth)} · Danh vọng ${Math.round(c.fame)}`;
     const rating = lifeRating(c, data, joyAvg);
-    const epitaph = ep ? fmt(ep.text, c, { pct, cause: c.cause }, data) : "";
+    const epitaph = c.storyEpilogue || (ep ? fmt(ep.text, c, { pct, cause: c.cause }, data) : "");
     return {
       pct,
       card: { name: c.name, line: `${raceTitle(c)} · ${Math.floor(c.age)} tuổi`, origin: c.origin.name, marks: marks.slice(0, 3), cause: c.cause, epitaph, stats, rating },
@@ -3523,6 +3645,8 @@
     setFocus,
     jobTitle,
     jobProgress,
+    promotionPaused,
+    resumePromotion,
     livingChildren,
     familyCount,
     familyTick,

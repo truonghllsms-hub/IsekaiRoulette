@@ -1,0 +1,441 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_kobold_pick_start",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "minAge": 2,
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain"
+      },
+      "text": "Krik, thợ chống hầm của bầy Sườn Núi, trao bạn một chiếc cuốc có vết tay mòn trên cán. Anh chỉ cho bạn chỗ vết nước dâng trên vách. Ca tới họ sẽ đào qua chính vách ấy.",
+      "choices": [
+        {
+          "label": "Kéo chuông dừng ca",
+          "text": "Tiếng chuông làm mọi người bỏ xe quặng chạy lên. Krik lãnh phần giải thích với người chia thóc.",
+          "effects": {
+            "wealth": -2,
+            "joy": 2,
+            "flags": [
+              "life_kobold_pick_warn"
+            ]
+          },
+          "moment": "Kéo chuông dừng ca đào"
+        },
+        {
+          "label": "Đi tiếp nhưng nhờ Krik đứng canh lối ra",
+          "text": "Ca kéo được một xe quặng lên. Đến lượt sau, nước dâng qua bánh xe và cuốn chiếc cuốc khỏi tay bạn.",
+          "effects": {
+            "wealth": 3,
+            "health": -3,
+            "flags": [
+              "life_kobold_pick_work"
+            ]
+          },
+          "moment": "Theo ca qua vách rỉ nước"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Krik",
+          "race": "Kobold",
+          "position": "thợ chống hầm"
+        }
+      ]
+    },
+    {
+      "id": "life_kobold_pick_warn_return",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_kobold_pick_start",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain",
+        "flags": [
+          "life_kobold_pick_warn"
+        ]
+      },
+      "text": "Nước bục vách qua đêm. Krik đặt chiếc cuốc cạnh chuông, hỏi bạn có sẵn lòng dạy những đứa mới vào mỏ đọc vết nước.",
+      "choices": [
+        {
+          "label": "Dẫn chúng tới đúng vệt nước cũ",
+          "text": "Bạn để mỗi đứa vạch một dấu phấn ở chỗ mình nghĩ nước sẽ dâng đến.",
+          "effects": {
+            "fame": 2
+          }
+        },
+        {
+          "label": "Làm mẫu ngay ở đầu hầm, nơi ai cũng nhìn thấy",
+          "text": "Krik xách xô qua lại cho đến khi đứa đứng xa nhất cũng chỉ đúng vạch.",
+          "effects": {
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_kobold_pick_warn_end",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_kobold_pick_warn_return",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain",
+        "flags": [
+          "life_kobold_pick_warn"
+        ]
+      },
+      "text": "Đứa học nhanh nhất xin cầm chiếc cuốc. Krik nhận ra vết mòn cũ nằm vừa dưới ngón tay nhỏ của nó.",
+      "choices": [
+        {
+          "label": "Trao cuốc cho nó cùng quyền kéo chuông",
+          "text": "Nó khắc thêm một vạch nhỏ trên cán cuốc rồi thử chuông bằng cả hai tay.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_kobold_pick_closed"
+            ]
+          },
+          "moment": "Trao chiếc cuốc và quyền kéo chuông",
+          "epilogue": "Người học việc mang chiếc cuốc lên thay bạn. Trên cán đã có thêm một vết khắc."
+        },
+        {
+          "label": "Treo cuốc cạnh chuông để cả ca cùng nhớ",
+          "text": "Krik khoan một lỗ trên cán để treo. Ai lĩnh đèn xuống mỏ cũng phải đi qua đó.",
+          "effects": {
+            "fame": 3,
+            "flags": [
+              "life_kobold_pick_closed"
+            ]
+          },
+          "moment": "Treo chiếc cuốc bên chuông đầu hầm",
+          "epilogue": "Chiếc cuốc treo cạnh chuông. Người vào ca nào cũng biết mình có quyền kéo dây."
+        }
+      ]
+    },
+    {
+      "id": "life_kobold_pick_work_return",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_kobold_pick_start",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain",
+        "flags": [
+          "life_kobold_pick_work"
+        ]
+      },
+      "text": "Krik mang chiếc cuốc vớt được tới, bọc cán trong giẻ. Một bạn đào phải nghỉ vì chân còn đau. Người chia thóc hỏi có ai dám ký vào bản kể về ca hôm ấy.",
+      "choices": [
+        {
+          "label": "Ký và chia phần quặng của mình cho người bị đau",
+          "text": "Krik ký vào dòng bên dưới. Người chia thóc phải dành lại một phần cho ca nghỉ.",
+          "effects": {
+            "wealth": -3,
+            "fame": 2
+          }
+        },
+        {
+          "label": "Thăm bạn đào rồi xin kể lại chuyện ngay cùng người ấy",
+          "text": "Hai người viết tên ca đào lên cục phấn chờ ở cửa mỏ để mọi người cùng thấy.",
+          "effects": {
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_kobold_pick_work_end",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_kobold_pick_work_return",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain",
+        "flags": [
+          "life_kobold_pick_work"
+        ]
+      },
+      "text": "Vách cũ sắp được lấp đất. Krik hỏi bạn muốn trả chiếc cuốc về nhà người thợ trước hay để nó làm dấu ngoài lối cấm.",
+      "choices": [
+        {
+          "label": "Đem cuốc về cho nhà người thợ cũ",
+          "text": "Người nhà nhận ra vết mòn và chỉ cho bạn một vết khắc nằm khuất dưới giẻ.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_kobold_pick_closed"
+            ]
+          },
+          "moment": "Trả chiếc cuốc về nhà người thợ cũ",
+          "epilogue": "Chiếc cuốc về nhà, mang cả vết tay người thợ trước và vết tay bạn."
+        },
+        {
+          "label": "Cắm cuốc ngoài cửa hầm đã lấp",
+          "text": "Krik ghi tên ca đào trên một tấm gỗ và đặt dưới cán cuốc.",
+          "effects": {
+            "fame": 3,
+            "flags": [
+              "life_kobold_pick_closed"
+            ]
+          },
+          "moment": "Đánh dấu lối hầm không đào lại",
+          "epilogue": "Ở cửa hầm lấp kín, cán cuốc chỉ cho ca đào sau biết nơi họ phải dừng."
+        }
+      ]
+    },
+    {
+      "id": "life_goblin_bread_start",
+      "races": [
+        "goblin"
+      ],
+      "lifeChapter": true,
+      "minAge": 2,
+      "require": {
+        "free": true,
+        "origin": "goblin_origin_forest"
+      },
+      "text": "Ở rìa Rừng Tân Thủ, một cô bé Human lạc đường chìa nửa chiếc bánh về phía bạn. Rek, đứa Goblin luôn chạy sau cùng, nhìn thấy khói bếp ở hai hướng và hỏi có chia bánh trước khi đi tìm đường hay không.",
+      "choices": [
+        {
+          "label": "Chia bánh rồi dẫn cô bé về mép làng",
+          "text": "Rek ăn phần mình bên gốc cây. Cô bé cột một sợi chỉ vào nhánh thấp để nhận ra lối quay lại.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_goblin_bread_guide"
+            ]
+          },
+          "moment": "Dẫn người đi lạc ra khỏi rừng"
+        },
+        {
+          "label": "Mang phần bánh về bầy, chỉ hướng khói gần cho cô bé",
+          "text": "Rek nhìn theo cô bé đến lúc khuất sau bụi. Phần bánh về tới hang vừa đủ chia cho hai đứa đang đói.",
+          "effects": {
+            "wealth": 2,
+            "flags": [
+              "life_goblin_bread_take"
+            ]
+          },
+          "moment": "Mang bánh qua rừng về cho bầy"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Rek",
+          "race": "Goblin",
+          "position": "bạn cùng bầy"
+        }
+      ]
+    },
+    {
+      "id": "life_goblin_bread_guide_return",
+      "races": [
+        "goblin"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_goblin_bread_start",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "goblin_origin_forest",
+        "flags": [
+          "life_goblin_bread_guide"
+        ]
+      },
+      "text": "Bên cành có sợi chỉ, cô bé để lại một mẩu phấn đánh dấu chỗ người làng đặt bẫy. Rek muốn dời đường đi của bầy trước khi có đứa giẫm phải.",
+      "choices": [
+        {
+          "label": "Cùng Rek vạch đường vòng cho cả bầy",
+          "text": "Buổi tối, cả bầy đi vòng qua khe khô. Đứa đi cuối về tới nơi cùng lúc với Rek.",
+          "effects": {
+            "fame": 2
+          }
+        },
+        {
+          "label": "Hẹn cô bé một chỗ để trao tin về bẫy mới",
+          "text": "Một tảng đá lõm có thêm viên sỏi mỗi lần đường cũ đổi hướng.",
+          "effects": {
+            "joy": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_goblin_bread_guide_end",
+      "races": [
+        "goblin"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_goblin_bread_guide_return",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "goblin_origin_forest",
+        "flags": [
+          "life_goblin_bread_guide"
+        ]
+      },
+      "text": "Rek tìm thấy hai đứa trẻ, một từ bầy và một từ làng, đang đứng hai bên sợi chỉ. Mỗi đứa gọi lối đi ấy bằng một tên.",
+      "choices": [
+        {
+          "label": "Chỉ cho cả hai cách đánh dấu đường an toàn",
+          "text": "Hai đứa đặt chung một viên đá ở chỗ rẽ rồi mỗi đứa tự chỉ lại đường nhà.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Dạy hai bên dùng chung dấu đường",
+          "epilogue": "Ở mép rừng, trẻ hai bên dùng chung một dấu để tìm đường về."
+        },
+        {
+          "label": "Trao cho Rek việc dẫn người đi lạc",
+          "text": "Rek đổi sợi chỉ cũ thành dải vải đủ thấp để cả đứa nhỏ nhất nhìn thấy.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Giao lại lối dẫn người đi lạc cho Rek",
+          "epilogue": "Rek từng là đứa chạy sau cùng. Về sau, ai đi lạc cũng chờ nó dẫn về."
+        }
+      ]
+    },
+    {
+      "id": "life_goblin_bread_take_return",
+      "races": [
+        "goblin"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_goblin_bread_start",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "goblin_origin_forest",
+        "flags": [
+          "life_goblin_bread_take"
+        ]
+      },
+      "text": "Rek tìm thấy một dải vải từ áo cô bé mắc ở bìa bẫy mới. Cô bé đã về được làng, nhưng dân làng chính thức đóng lối từng dùng để đi nhặt củi.",
+      "choices": [
+        {
+          "label": "Cùng Rek dời lối đi của bầy khỏi dãy bẫy",
+          "text": "Bạn dẫn những đứa nhỏ men theo lòng suối. Rek đi cuối để đếm đủ chân.",
+          "effects": {
+            "joy": 2
+          }
+        },
+        {
+          "label": "Để lại vật làm dấu ranh giới bên ngoài dãy bẫy",
+          "text": "Sáng sau, người làng đổi vị trí hai cái bẫy nằm ngoài đường vừa đánh dấu.",
+          "effects": {
+            "fame": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_goblin_bread_take_end",
+      "races": [
+        "goblin"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_goblin_bread_take_return",
+        "years": 1
+      },
+      "require": {
+        "free": true,
+        "origin": "goblin_origin_forest",
+        "flags": [
+          "life_goblin_bread_take"
+        ]
+      },
+      "text": "Rek đặt lên tảng đá một nửa chiếc bánh vừa kiếm được. Có dấu chân người đi lạc ở đầu suối, đúng lúc bầy bắt đầu thiếu ăn.",
+      "choices": [
+        {
+          "label": "Để bánh và dấu chỉ đường lại bên suối",
+          "text": "Lúc quay lại, bánh đã hết. Bên tảng đá có một mẩu củi đặt đúng theo hướng về làng.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Để phần bánh và dấu đường cho người lạ",
+          "epilogue": "Lần cuối bạn qua đầu suối, nửa chiếc bánh nằm cạnh dấu chỉ đường về."
+        },
+        {
+          "label": "Đem bánh về và chia theo số đứa còn đói",
+          "text": "Rek tự mang phần của mình tới đứa nhỏ nhất. Từ hôm đó bầy để một chỗ riêng cho phần chưa có ai nhận.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Giữ một phần bánh cho đứa về sau cùng",
+          "epilogue": "Ở hang, phần bánh cuối cùng dành cho đứa chưa về. Rek là người giữ phần ấy."
+        }
+      ]
+    },
+    {
+      "id": "life_kobold_pick_second_life",
+      "races": [
+        "kobold"
+      ],
+      "lifeChapter": true,
+      "require": {
+        "free": true,
+        "origin": "kobold_bg_mountain",
+        "form": "any",
+        "flags": [
+          "life_kobold_pick_closed"
+        ]
+      },
+      "text": "Nhiều ca đã đổi người kể từ chuyện chiếc cuốc. Ở hầm sâu, những thợ đào mới chờ bạn đứng đầu vì hình thái bạn đã đạt được. Một thợ nhỏ hỏi trước cả ca rằng khi nghe tiếng chuông, người đứng đầu có dừng tay như mọi người không.",
+      "choices": [
+        {
+          "label": "Trao dây chuông cho thợ mới nhất trong mỗi ca",
+          "text": "Bạn tự dừng tay lần đầu nó kéo dây. Mọi người lên, đếm đủ đèn rồi mới quay xuống.",
+          "effects": {
+            "joy": 3,
+            "fame": 2
+          },
+          "moment": "Trao quyền dừng ca cho thợ mới nhất",
+          "epilogue": "Bầy nhường bạn vị trí đầu hầm sau khi tiến hóa. Dây chuông vẫn do người vào ca muộn nhất giữ."
+        },
+        {
+          "label": "Rời hầm sâu để dạy cách nghe đá và đọc nước",
+          "text": "Tổ đào tự chọn người đứng đầu. Những người mới tới tìm bạn ở đầu hầm, đem theo bảng đá để tập vạch mực nước.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Dạy người mới đọc đá thay vì đứng đầu ca",
+          "epilogue": "Người ta tìm bạn ở đầu hầm vì cách đọc nước. Dưới sâu, tổ đào đã tự chọn người dẫn."
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,12 @@ module.exports = {
     { id: "fox", word: "Cáo", name: "tộc Cáo", weight: 10, stats: { INT: 2, LUCK: 1, STR: -2 } },
     { id: "bear", word: "Gấu", name: "tộc Gấu", weight: 8, stats: { STR: 2, AGI: -2, INT: -1 }, health: 15 },
   ],
+  retiredSubtypes: [
+    { id: "rabbit", word: "Thỏ" },
+    { id: "tiger", word: "Hổ" },
+    { id: "rat", word: "Chuột" },
+    { id: "hawk", word: "Ưng" },
+  ],
 
   rename: [
     ["Beastman cùng dạng với bạn", "Beastman"],

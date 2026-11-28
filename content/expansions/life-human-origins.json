@@ -1,0 +1,594 @@
+{
+  "origins": [],
+  "events": [
+    {
+      "id": "life_farmer_start",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "minAge": 12,
+      "require": {
+        "free": true,
+        "origin": "human_bg_farmer"
+      },
+      "text": "Vụ mất mùa thứ ba, người thu thuế chọc que vào chum lúa để xem đáy sâu bao nhiêu. Bà hàng xóm Elwen gõ hai tiếng lên cửa sau. Bạn còn đúng một túi giống. Bà biết một chủ ruộng chịu thuê người ở phương Nam, hoặc cả hai nhà có thể để dành giống, vét bùn khơi lại mương làng.",
+      "choices": [
+        {
+          "label": "Giữ túi giống, cùng Elwen khơi mương",
+          "text": "Elwen gửi chiếc chậu đồng lên chợ đổi lấy cuốc. Hai nhà ăn cháo loãng đến khi nước về.",
+          "effects": {
+            "wealth": -3,
+            "flags": [
+              "life_farmer_irrigate"
+            ]
+          },
+          "moment": "Giữ hạt giống cho vụ sau"
+        },
+        {
+          "label": "Cùng Elwen theo đoàn xuống phương Nam",
+          "text": "Elwen mang theo một dúm giống trong túi áo. Hai người đi hết quãng đường rồi mới tìm được một mái hiên chịu cho ngủ nhờ.",
+          "effects": {
+            "wealth": 3,
+            "flags": [
+              "life_farmer_leave"
+            ]
+          },
+          "moment": "Xuống phương Nam qua mùa đói"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Elwen",
+          "race": "Human",
+          "position": "người hàng xóm"
+        }
+      ]
+    },
+    {
+      "id": "life_farmer_irrigate_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_farmer_start",
+        "years": 5
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_farmer",
+        "flags": [
+          "life_farmer_irrigate"
+        ]
+      },
+      "text": "Mương đã tới chân ruộng, nhưng nguồn nước chỉ đủ cho một cánh đồng. Lãnh chúa muốn dẫn nước về ruộng thuế. Elwen chỉ cho bạn chỗ vách mương nơi có thể đặt cửa chia dòng.",
+      "choices": [
+        {
+          "label": "Mở cửa chia nước công khai",
+          "text": "Hai bên phải cử người đứng canh từng lượt tưới. Elwen đem ghế ra ngồi lượt đầu.",
+          "effects": {
+            "fame": 3
+          }
+        },
+        {
+          "label": "Đổi phần nước của nhà mình lấy lượt tưới cho nhà dưới",
+          "text": "Nhà bạn gieo ít hơn. Những thửa thấp bên kia bờ hồi xanh trước.",
+          "effects": {
+            "wealth": -3,
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_farmer_irrigate_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_farmer_irrigate_return",
+        "years": 9
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_farmer",
+        "flags": [
+          "life_farmer_irrigate"
+        ]
+      },
+      "text": "Elwen tới với một đứa học việc nhấc chưa nổi tấm cửa mương. Nó muốn biết mùa sau người mới đến làng có được lấy nước hay phải có đất đứng tên.",
+      "choices": [
+        {
+          "label": "Ghi phần nước cho cả nhà chưa có đất",
+          "text": "Đứa học việc học gảy một vạch trên thẻ nước cho mỗi bếp mới đến. Elwen nhường cho nó chỗ ngồi bên cửa mương.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Mở lượt nước cho những nhà mới đến",
+          "epilogue": "Con mương sống lâu hơn túi lúa giống. Người mới đến làng được gọi tên khi chia nước."
+        },
+        {
+          "label": "Trao quyền trông mương cho những nhà đã góp sức",
+          "text": "Elwen khắc tên các nhà đã đào mương lên cán cửa. Đứa học việc tập đọc từng cái tên.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Trao lại cửa mương cho những người đã đào",
+          "epilogue": "Trên cán cửa mương còn tên những nhà từng vét bùn để cứu một vụ lúa."
+        }
+      ]
+    },
+    {
+      "id": "life_farmer_leave_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_farmer_start",
+        "years": 5
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_farmer",
+        "flags": [
+          "life_farmer_leave"
+        ]
+      },
+      "text": "Chủ ruộng phương Nam đề nghị cấp đất cho người làm mùa ở lại. Cùng ngày, Elwen nhận được tin nhà cũ sắp bị nhập vào ruộng thuế. Bà trải hai tờ giấy lên bàn, hỏi bạn có muốn dành công một mùa cho người ở quê hay góp vào căn nhà mới.",
+      "choices": [
+        {
+          "label": "Góp một mùa tiền công gửi về quê",
+          "text": "Tờ biên nhận gửi ngược đường xe thồ. Bạn phải thuê chỗ ở thêm một mùa.",
+          "effects": {
+            "wealth": -3,
+            "joy": 2
+          }
+        },
+        {
+          "label": "Đặt cọc phần đất mới",
+          "text": "Elwen gieo dúm giống mang theo ở đầu luống, chỗ đất vừa đủ sáng.",
+          "effects": {
+            "wealth": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_farmer_leave_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_farmer_leave_return",
+        "years": 9
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_farmer",
+        "flags": [
+          "life_farmer_leave"
+        ]
+      },
+      "text": "Một đoàn người từ Đồng Bằng đến xin việc. Họ vừa đi qua đúng mái hiên bạn từng ngủ. Elwen để sẵn hai bao lúa bên ngưỡng cửa, chờ bạn quyết cách đón họ.",
+      "choices": [
+        {
+          "label": "Nhường một khoảnh đất để cả đoàn tự trồng",
+          "text": "Vụ đầu họ trả ơn bằng một chiếc đòn gánh mới. Sang vụ thứ hai, chẳng ai còn phải hỏi xem mình có được ở lại.",
+          "effects": {
+            "wealth": -4,
+            "joy": 4
+          },
+          "moment": "Chia đất cho người đến sau",
+          "epilogue": "Vụ mất mùa đã đẩy bạn đi xa. Ở phương Nam, người tới sau bạn có đất để gieo."
+        },
+        {
+          "label": "Dùng lúa nuôi họ qua mùa rồi tổ chức đường về",
+          "text": "Elwen đong lúa theo số người trên xe. Vài người trở lại vào mùa sau với thư của những nhà vẫn còn ở quê.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Gửi lúa theo chuyến xe trở về Đồng Bằng",
+          "epilogue": "Những chuyến xe từng chở người chạy đói sau này chở lúa về quê."
+        }
+      ]
+    },
+    {
+      "id": "life_refugee_start",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "minAge": 11,
+      "require": {
+        "free": true,
+        "origin": "human_bg_refugee"
+      },
+      "text": "Mỗi năm nước lên, những người rời Đầm Lầy Tử Khí lại tụ dưới mái nhà dệt của Maela. Năm nay ván sàn đã nổi. Maela nhớ một đường lên gò cao; cô cũng có chìa khóa kho nhuộm trên bờ, đủ chỗ đón những người về muộn.",
+      "choices": [
+        {
+          "label": "Theo Maela đưa các nhà lên gò",
+          "text": "Bạn đi đầu, xách đèn sát nước để người cuối đoàn thấy cọc đường. Maela dừng ở mỗi khúc ngoặt để đếm lại mọi người.",
+          "effects": {
+            "joy": 3,
+            "flags": [
+              "life_refugee_ferry"
+            ]
+          },
+          "moment": "Dẫn đoàn người chạy lũ lên gò"
+        },
+        {
+          "label": "Ở lại mở kho nhuộm làm chỗ trú",
+          "text": "Maela chèo đi đón những nhà ngoài mép nước. Bạn dỡ giàn phơi để kê chỗ nằm cho người cô đưa về.",
+          "effects": {
+            "wealth": -3,
+            "flags": [
+              "life_refugee_shelter"
+            ]
+          },
+          "moment": "Mở kho nhuộm cho những người về muộn"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Maela",
+          "race": "Human",
+          "position": "thợ dệt"
+        }
+      ]
+    },
+    {
+      "id": "life_refugee_ferry_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_refugee_start",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_refugee",
+        "flags": [
+          "life_refugee_ferry"
+        ]
+      },
+      "text": "Một đoàn đi sau mang tới chiếc đèn bạn từng treo bên đường. Họ tìm được lối nhờ nó. Nay người trên gò muốn tháo cọc chỉ đường để bớt người đến xin chỗ.",
+      "choices": [
+        {
+          "label": "Thay đèn bằng cọc sơn để ai cũng tìm được đường",
+          "text": "Bạn cùng Maela cạo nhựa, sơn lại cọc mỗi khi trời ngớt mưa.",
+          "effects": {
+            "wealth": -3
+          }
+        },
+        {
+          "label": "Giữ tuyến đường trong tay những người biết dẫn đoàn",
+          "text": "Maela dạy từng người đọc mực nước. Mỗi nhà cử một người học đường đi rồi về đón nhà kế tiếp.",
+          "effects": {
+            "fame": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_refugee_ferry_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_refugee_ferry_return",
+        "years": 8
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_refugee",
+        "flags": [
+          "life_refugee_ferry"
+        ]
+      },
+      "text": "Maela đã truyền việc dẫn người qua nước cho Linnet, cô bé từng ngủ dưới tấm bạt trên gò. Linnet mang tới một sơ đồ ghi cả những lối chỉ đi được lúc nước rút. Cô hỏi phải treo tấm nào ở bến.",
+      "choices": [
+        {
+          "label": "Treo sơ đồ cùng giờ nước và chỗ trú",
+          "text": "Linnet lấy kim khâu tấm sơ đồ lên bạt dầu. Người đến lẻ đêm đó tìm được một nhà còn sáng đèn.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Để đường lên gò cho người đến một mình",
+          "epilogue": "Thuở nhỏ bạn đi tìm một chỗ trú. Về sau, đèn của bến đã sáng cho những người đến một mình."
+        },
+        {
+          "label": "Dạy Linnet tổ chức ca đón người qua vùng nước sâu",
+          "text": "Linnet ghi tên mình vào ca đầu rồi chừa chỗ cho người đến học sau.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Truyền việc dẫn đường lại cho Linnet",
+          "epilogue": "Linnet học đếm từng người khi rời bến. Về sau cô đem thói quen ấy đi dạy cả vùng."
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Linnet",
+          "race": "Human",
+          "position": "người dẫn đường qua lũ"
+        }
+      ]
+    },
+    {
+      "id": "life_refugee_shelter_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_refugee_start",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_refugee",
+        "flags": [
+          "life_refugee_shelter"
+        ]
+      },
+      "text": "Mùa nước đã qua. Chủ kho muốn nhận lại nhà để cho thuê. Những người từng nằm dưới giàn phơi mang tới tiền lẻ và vật liệu cũ; chỉ đủ đặt cọc hoặc dựng một mái mới trên nền đất khác.",
+      "choices": [
+        {
+          "label": "Cùng những người trú lũ mua lại kho nhuộm",
+          "text": "Maela chia sổ góp thành tiền, gỗ và công. Cả ba cột đều có tên người.",
+          "effects": {
+            "wealth": -4,
+            "fame": 3
+          }
+        },
+        {
+          "label": "Dựng mái chung trên gò, để lại kho cho chủ",
+          "text": "Một đoàn thợ tháo ván suốt đêm. Maela giữ lại bậc cửa cũ để kê trước mái mới.",
+          "effects": {
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_refugee_shelter_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_refugee_shelter_return",
+        "years": 8
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_refugee",
+        "flags": [
+          "life_refugee_shelter"
+        ]
+      },
+      "text": "Maela đem tới cuốn sổ khách trú. Một số người đã về Đầm Lầy tìm đất cũ. Những người còn lại hỏi có thể dùng mái nhà chung để dạy nghề dệt, hay nên chừa hết sàn cho mùa lũ tới.",
+      "choices": [
+        {
+          "label": "Mở bàn dệt và dành riêng một gian trú",
+          "text": "Một người từng vào xin ngủ nay đứng dạy cách vá tấm bạt đầu tiên. Mùa nước, họ gấp bàn nhường chỗ.",
+          "effects": {
+            "wealth": 4
+          },
+          "moment": "Mở bàn dệt dưới mái trú lũ",
+          "epilogue": "Tấm bạt từng che người tị nạn được vá nhiều năm ở bàn dệt của những người từng ngủ dưới nó."
+        },
+        {
+          "label": "Giữ sàn trống và dùng tiền góp dự trữ chăn",
+          "text": "Maela đếm chăn ngay giữa mùa khô. Năm sau đoàn đầu tiên đến, họ nằm xuống trước khi kịp kể mình từ đâu tới.",
+          "effects": {
+            "joy": 4
+          },
+          "moment": "Giữ chỗ cho đoàn người tới mùa sau",
+          "epilogue": "Mái nhà chung luôn khô ráo vào mùa lũ. Dưới mái ấy có chỗ cho người chưa kịp nói tên."
+        }
+      ]
+    },
+    {
+      "id": "life_camp_start",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "minAge": 13,
+      "require": {
+        "free": true,
+        "origin": "human_bg_mercenary"
+      },
+      "text": "Doanh trại Sói Bạc đóng quân cạnh một xóm mất mùa. Veyra, người phát khẩu phần, đã cân xong bao bột cuối cho cuộc hành quân. Ngoài rào, đám người trong xóm chìa những chiếc bát trống. Veyra lật sổ kho cho bạn thấy còn đúng một dòng chưa ký.",
+      "choices": [
+        {
+          "label": "Ký tên mình vào phần bột phát cho xóm",
+          "text": "Veyra chia bột thành từng đấu. Đến lúc điểm danh, tờ kê ngoài rào có tên bạn đứng một mình.",
+          "effects": {
+            "fame": 3,
+            "wealth": -3,
+            "flags": [
+              "life_camp_share"
+            ]
+          },
+          "moment": "Ký tên nhận trách nhiệm chia bột cho xóm"
+        },
+        {
+          "label": "Niêm kho và xin cấp tiếp tế bằng đường chính thức",
+          "text": "Veyra đóng dấu kho. Bạn dành buổi tối ghi số bếp trong xóm vào bản xin cấp; người đưa thư hứa đi trước khi trời sáng.",
+          "effects": {
+            "joy": -2,
+            "flags": [
+              "life_camp_guard"
+            ]
+          },
+          "moment": "Giữ kho và gửi đơn xin cứu đói"
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Veyra",
+          "race": "Human",
+          "position": "người coi khẩu phần Sói Bạc"
+        }
+      ]
+    },
+    {
+      "id": "life_camp_share_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_camp_start",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_mercenary",
+        "flags": [
+          "life_camp_share"
+        ]
+      },
+      "text": "Người trong xóm kéo tới doanh trại, đem theo số bột họ đã dành dụm để trả. Viên quản kho coi đó là tiền công và muốn thu thêm. Veyra lật lại trang sổ có chữ ký của bạn.",
+      "choices": [
+        {
+          "label": "Đứng ra xác nhận phần bột là cứu đói",
+          "text": "Những người chờ ngoài cổng nghe bạn đọc rõ dòng sổ cũ. Veyra quệt mực lên ngón cái, điểm cùng bạn.",
+          "effects": {
+            "fame": 3
+          }
+        },
+        {
+          "label": "Nhận phần trả đủ để cho vào kho chung của xóm",
+          "text": "Veyra đánh dấu bao bột bằng một sợi chỉ. Chỗ cất riêng có hai chìa, một chiếc ở doanh trại và một ở xóm.",
+          "effects": {
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_camp_share_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_camp_share_return",
+        "years": 8
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_mercenary",
+        "flags": [
+          "life_camp_share"
+        ]
+      },
+      "text": "Sói Bạc sắp dời doanh trại. Veyra hỏi ai nên giữ cuốn sổ chia lương. Người trong xóm muốn có quyền mở kho từ đầu mùa đói, còn toán lính vừa đến cũng lo mình sẽ thiếu ăn dọc đường.",
+      "choices": [
+        {
+          "label": "Trao sổ cho người trực kho do xóm bầu",
+          "text": "Lần phát lương đầu tiên sau khi quân đi, người trực đọc định mức cho cả hàng nghe.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Trao sổ khẩu phần cho làng",
+          "epilogue": "Khi Sói Bạc nhổ trại, cuốn sổ của bạn ở lại. Từ đó dân làng tự mở kho vào mùa đói."
+        },
+        {
+          "label": "Chép quy ước chia lương vào nội lệ Sói Bạc",
+          "text": "Veyra giắt bản chép vào túi quân nhu. Ở trại mới, hai người ngoài doanh trại được mời tới chứng kiến lần cân đầu tiên.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Đưa quy ước cứu đói theo chân Sói Bạc",
+          "epilogue": "Người giữ kho Sói Bạc mang theo quy ước bạn đã ký. Đi đến đâu họ cũng đọc nó trước lần cân đầu."
+        }
+      ]
+    },
+    {
+      "id": "life_camp_guard_return",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_camp_start",
+        "years": 4
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_mercenary",
+        "flags": [
+          "life_camp_guard"
+        ]
+      },
+      "text": "Bản xin cấp trở lại với dấu duyệt, sau khi vài nhà trong xóm đã dỡ cửa đi xa. Veyra đặt tờ giấy xuống cạnh danh sách những căn bếp trống. Lần này bạn có quyền ghi ngày phát.",
+      "choices": [
+        {
+          "label": "Phát ngay cho người còn lại và ghi rõ ngày đến muộn",
+          "text": "Veyra đọc ngày ghi trên đơn trước cả hàng. Một người nhận bột hỏi có thể để phần cho nhà chưa về.",
+          "effects": {
+            "fame": 3
+          }
+        },
+        {
+          "label": "Dành phần theo danh sách gốc, kể cả nhà đã đi",
+          "text": "Bạn phải nhờ người tìm ba nhà. Một nhà nhắn xin gửi phần của họ cho người vẫn còn chăm ruộng.",
+          "effects": {
+            "wealth": -2,
+            "joy": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life_camp_guard_end",
+      "races": [
+        "human"
+      ],
+      "lifeChapter": true,
+      "after": {
+        "id": "life_camp_guard_return",
+        "years": 8
+      },
+      "require": {
+        "free": true,
+        "origin": "human_bg_mercenary",
+        "flags": [
+          "life_camp_guard"
+        ]
+      },
+      "text": "Veyra mời bạn tới buổi dạy quản kho. Một tân binh đếm rất nhanh và chưa từng bước ra ngoài hàng rào. Veyra đặt trước mặt hai người bản xin cấp năm xưa.",
+      "choices": [
+        {
+          "label": "Dạy người giữ kho ghi cả thời hạn cứu trợ",
+          "text": "Tân binh gạch một vạch đỏ dưới ngày cuối cùng còn kịp phát lương. Veyra bảo cậu mang sổ ra xóm xác nhận lại.",
+          "effects": {
+            "fame": 3
+          },
+          "moment": "Buộc đơn cứu đói phải có hạn đến nơi",
+          "epilogue": "Sổ kho Sói Bạc có thêm một cột do bạn đặt ra. Nó ghi ngày người ta cần lương, thay vì ngày giấy được duyệt."
+        },
+        {
+          "label": "Giao tân binh tới từng bếp trước buổi cân đầu",
+          "text": "Cậu về với số người và cả tên những người không tự đến nhận được. Veyra đưa cho cậu chìa kho.",
+          "effects": {
+            "joy": 3
+          },
+          "moment": "Đưa người giữ kho ra khỏi hàng rào",
+          "epilogue": "Người học việc của bạn nhớ tên từng bếp ngoài rào. Đến mùa đói, cậu mang lương tới tận cửa."
+        }
+      ]
+    }
+  ]
+}

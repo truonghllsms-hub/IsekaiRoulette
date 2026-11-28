@@ -59,6 +59,33 @@ Không có `effects` ở ngoài, mỗi lựa chọn tự có kết quả. 2–4 
 - Lựa chọn có thể có `require` (vd. chỉ hiện khi INT ≥ 6).
 - `success`/`fail` hoặc lựa chọn thường có thể có `death` thay cho `effects`.
 
+## Chương về một phần đời
+
+`lifeChapter: true` dành cho cảnh có lựa chọn, hiện một lần mỗi kiếp. Chương
+đủ điều kiện được xét trước thử thách nghề và cảnh rút ngẫu nhiên. Vẫn áp dụng
+điều kiện tuổi, xuất thân và bối cảnh như các sự kiện khác.
+
+- Chương mở dùng `minAge` và `require` để đặt tình huống. `require.pastJob`
+  nhận ID của một nghề nhân vật từng làm và đã ghi vào lịch sử nghề.
+- Chương nối dùng `after: { "id": "id_chuong_truoc", "years": 5 }` để đợi đủ
+  số năm kể từ sự kiện trước. Dùng thêm `require.flags` để đi đúng nhánh người
+  chơi đã chọn.
+- Kết quả lựa chọn có thể mang `epilogue`. Đoạn kết gần nhất đã mở sẽ hiện
+  trên Biên niên khi kiếp sống khép lại. Dùng `moment` ở mỗi ngã rẽ quan trọng
+  để Biên niên có thể chọn các mốc liên tiếp từ tuyến đã tạo ra đoạn kết đó.
+- `contextText` nhận danh sách `{ "require": {...}, "text": "..." }`. Game
+  dùng lời dẫn đầu tiên có điều kiện phù hợp hoặc trở về `text` mặc định.
+- `require.notSeen` khóa cảnh khi nhân vật đã gặp một sự kiện trong danh sách,
+  kể cả với bản lưu có trước khi nhánh được thêm. `require.notBandMember`
+  kiểm tra tên người đã rời nhóm, đã mất hoặc chưa từng thuộc nhóm hiện tại.
+- `require.era` dùng được trong lời dẫn và lựa chọn. `eraTransition: true`
+  dành cho chương có đúng một thời đại trong `eras` và `once: false`.
+  Chương mở một lần cho mỗi lần thế giới bước vào thời đại đó.
+- `partnerRace` chọn tộc của người được giới thiệu trong cảnh khi nhân vật
+  chưa có bạn đời. `trackSpouse: true` ghi nhận người bạn đời thực tế vào
+  tuyến. Các chương sau dùng `trackedSpouse` với `"living"` (còn chung sống), `"bereaved"` (đã ghi nhận qua đời) hoặc `"absent"` (cuộc hôn nhân đã kết thúc, chưa ghi nhận qua đời). Kết quả `spouseDies` ghi ngày mất vào gia phả.
+  `{rememberedSpouse}` gọi lại người đó ngay cả khi nhân vật đã kết đôi mới.
+
 ## Thời đại (`eras`)
 Thêm `"eras": ["peace" | "holy_war" | "dark_age" | "demon_lord"]` để sự kiện chỉ xảy ra trong thời đại đó.
 Bỏ trống = mọi thời đại. Thời đại được bốc lúc sinh (40/30/20/10%) và đổi sau mỗi 30–120 năm.
@@ -116,6 +143,8 @@ của sự kiện; chỉ sửa mô tả thành “bạn tù” chưa đủ. Xem
 `once: false` cho phép gặp lại; `cooldownYears` là số năm thực tối thiểu giữa
 hai lần xuất hiện. `variants` là mảng lời dẫn thay thế cho `text`, được chọn
 khi mở cảnh. Cả `text` và các biến thể đều phải giữ đúng bối cảnh, điều kiện.
+`uniqueVariants: true` chỉ cho mỗi biến thể xuất hiện một lần trong cùng kiếp.
+Các chương hậu quả có thể dùng `after` để nối sang đoạn kể khác sau lựa chọn.
 
 Effect `epochChange` là object với các khóa `domain`, `insight`, `legacy`,
 `ruin`; giá trị là thay đổi trong khoảng −20..20. Các dấu ấn được lưu trong
@@ -167,3 +196,9 @@ Khi dùng `variants`, mọi chuỗi phải phù hợp cùng tập lựa chọn v
 khi người đó đã mất. Hai hiệu ứng được xử lý trước đổi thủ lĩnh/rời nhóm.
 Sự kiện nhóm trong lúc An dưỡng cần ghi rõ `focus: ["rest"]` nếu thích hợp
 với nghỉ ngơi; không thêm tag này cho trận đánh nhằm vượt bộ lọc.
+
+### Chương theo xuất thân và quan hệ
+
+`require.origin` nhận một ID xuất thân hoặc danh sách ID. Các mở đầu loại trừ nhau dùng `require.notSeen` ở cả hai phía. Chỉ đặt điều kiện xuất thân ở cảnh mở để nhân vật đang giữa tuyến vẫn gặp được hồi sau. Với một quyết định ở hồi giữa, đặt dấu ấn trên lựa chọn rồi dùng `contextText` ở hồi cuối để kể lại hệ quả. Đoạn dẫn mặc định phục vụ bản lưu cũ chưa có dấu ấn.
+
+Một cảnh cứu người có thể dẫn đến một lời hẹn ở cảnh sau. `effects.marryMember` nhận tên đồng đội trong nhóm hiện tại. Lời hẹn cần kiểm tra tình trạng hôn nhân, thành viên còn hiện diện và điều kiện kết đôi. Khi tạm dừng thăng bậc, `require.steadyJob` mở cảnh dành cho người chọn ở lại bậc nghề đang giữ. Cái chết trong `data/deaths.json` có thể dùng `stages` và `require` để khớp giai đoạn, xuất thân hoặc dấu ấn đã đạt.

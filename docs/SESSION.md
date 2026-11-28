@@ -10,6 +10,10 @@ Màn hình chính có nút **Tiếp tục hành trình** kèm tên, tộc và tu
 
 Khi nhân vật qua đời, bản đang chơi được xóa và kiếp đã kết thúc được ghi một lần vào `lhdg_lives`. Việc xem lại nhật ký hoặc tổng kết không tạo thêm một bản lịch sử trùng.
 
+Hai kiếp gần nhất cùng tộc trên thiết bị này giúp giảm trọng số của những cảnh
+phụ đã gặp. Tỉ lệ đầu thai và điều kiện mở chương theo lựa chọn vẫn lấy từ dữ
+liệu của game. Lịch sử cũ có thể chưa có danh sách cảnh.
+
 Bấm **Đầu thai** khi đang có bản lưu sẽ bắt đầu một cuộc đời mới và thay thế bản đang chơi; màn hình chính ghi rõ điều này cạnh nút Tiếp tục.
 
 ## Khi không lưu được

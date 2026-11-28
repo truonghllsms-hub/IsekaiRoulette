@@ -160,6 +160,10 @@ function loadData() {
   require("./economy").installEconomy(data);
   require("./professions").installProfessions(data);
   require("../content/epoch-events").install(data);
+  require("../content/human-continuity").install(data);
+  require("../content/life-review-threads").install(data);
+  require("../content/origin-lives").install(data);
+  require("../content/human-life-stories").install(data);
   require("./economy").annotateRewards(data);
   pruneRemoved(data);
   return data;

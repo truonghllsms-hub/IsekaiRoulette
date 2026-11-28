@@ -47,3 +47,27 @@ test('each current race receives its own emblem without changing its identity or
  for(const race of data.races){const c=life(race.id),before=JSON.stringify(c),m=card(c),r=L.render(m,null);assert.notEqual(m.motif,'star',race.id);assert.ok(r.svg.includes(`data-emblem="${m.motif}"`));assert.equal(JSON.stringify(c),before);motifs.add(m.motif);}
  assert.equal(motifs.size,data.races.length);
 });
+
+test('an Elf remembers an earlier partner, another completed chapter and a later lived milestone',()=>{
+  const c=life('elf');c.age=1740;c.storyEndingEvent='life_elf_letter_keep_end';
+  c.moments=[
+    {age:168,text:'Trao bàn của người bạn đời cho người học mang đi',eventId:'life_mortal_home_elf_end'},
+    {age:208,text:'Giữ nhánh và mở phòng học',eventId:c.storyEndingEvent},
+    {age:1660,text:'Trở thành người trông thư viện'},
+  ];
+  const timeline=card(c).timeline;
+  assert.deepEqual(timeline.map(m=>m.age),[168,208,1660]);
+  assert(timeline[0].text.includes('người bạn đời'));
+});
+
+test('a flask Slime remembers its maker and a late personal decision during an era change',()=>{
+  const c=life('slime');c.age=863;c.parents={maker:{name:'Elara',alive:false}};
+  c.storyEndingEvent='life_slime_flask_drain_end';
+  c.moments=[
+    {age:19,text:'Lần theo mảnh bình',eventId:'life_slime_flask_opening'},
+    {age:43,text:'Mở lối cho những lõi muốn trở về',eventId:c.storyEndingEvent},
+    {age:440,text:'Elara qua đời'},
+    {age:730,text:'Đón người trở về',eventId:'life_era_peace'},
+  ];
+  assert.deepEqual(card(c).timeline.map(m=>m.age),[43,440,730]);
+});

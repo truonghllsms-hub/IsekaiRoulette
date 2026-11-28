@@ -21,16 +21,54 @@
     }).filter(Boolean).sort((a,b)=>b.rank/Math.max(1,b.total-1)-a.rank/Math.max(1,a.total-1)||b.rank-a.rank)[0]||null;
   }
 
+  function lifeTimeline(moments, data, c, storyMoments) {
+    const events = new Map((data.events || []).map(e => [e.id, e]));
+    const dated = moments.filter((m,i) => moments.findIndex(x => x.age === m.age && x.text === m.text) === i);
+    const endings = dated.filter(m => {
+      const e = events.get(m.eventId);
+      return e?.choices?.some(ch => ch.epilogue || ch.success?.epilogue || ch.fail?.epilogue);
+    });
+    const makerFarewell = c.parents?.maker && (c.parents.maker.name || 'Người tạo ra bạn') + ' qua đời';
+    const family = m => m.text === makerFarewell || events.get(m.eventId)?.trackSpouse || events.get(m.eventId)?.require?.trackedSpouse || m.eventId?.includes('mortal_home_') || /^(Kết duyên|Chọn chung sống|Tiễn biệt|Đứa con|Mất đi)|^(Cha|Mẹ) qua đời/.test(m.text);
+    const bond = endings.filter(family).at(-1) || dated.filter(family).at(-1);
+    const defining = endings.find(m => !family(m)) || storyMoments[0] || dated[0];
+    const laterYears = dated.filter(m => m.age >= c.age * 0.65);
+    const late = laterYears.filter(m => !events.get(m.eventId)?.eraTransition).at(-1) || laterYears.at(-1);
+    const picks = [];
+    function take(m) {
+      if (m && picks.length < 3 && !picks.some(x => x.age === m.age && x.text === m.text)) picks.push(m);
+    }
+    take(defining);
+    take(bond);
+    take(late);
+    for (const m of endings.slice().reverse()) take(m);
+    if (storyMoments.length) {
+      take(storyMoments[0]);
+      take(storyMoments[Math.floor(storyMoments.length / 2)]);
+      take(storyMoments.at(-1));
+    }
+    take(dated[0]);
+    take(dated[Math.floor((dated.length-1)/2)]);
+    take(dated.at(-1));
+    return picks.sort((a,b) => a.age-b.age).map(({age,text}) => ({age,text}));
+  }
+
   function model(c,data,k) {
     const age=Math.max(0,Number(c.age)||0),job=highestJob(c,data),race=c.race||{};
     const moments=(c.moments||[]).filter(m=>clean(m.text)&&Number.isFinite(m.age)&&m.age>=0&&m.age<=age)
-      .map(m=>({age:m.age,text:clean(m.text)})).sort((a,b)=>a.age-b.age);
+      .map(m=>({age:m.age,text:clean(m.text),eventId:m.eventId})).sort((a,b)=>a.age-b.age);
+    const storyEvents=new Set();
+    for(let id=c.storyEndingEvent;id&&!storyEvents.has(id);){
+      storyEvents.add(id);
+      id=data.events?.find(e=>e.id===id)?.after?.id;
+    }
+    const storyMoments=moments.filter(m=>storyEvents.has(m.eventId));
     const highlights=[];
     const add=(title,body)=>highlights.push({title,body:sentence(body)});
     if(c.form) add('Một hình thái mới',`Hành trình đã đưa bạn tới hình thái ${c.form}. Đây là dạng tiến hóa được ghi nhận khi cuộc đời khép lại${job?`, cùng chức nghiệp ${job.name}`:''}.`);
     if(job) add('Dấu ấn trên con đường chức nghiệp',`Trên con đường ${job.name}, bạn đã đạt danh hiệu ${job.rankName}, bậc ${job.rank+1}/${job.total}. ${job.rank===job.total-1?'Hành trình chức nghiệp ấy đã đi tới bậc cuối cùng.':'Đó là dấu mốc cao nhất bạn từng chạm tới trên con đường chức nghiệp.'}`);
     const significant=moments.filter(m=>!/^Chào đời|^Sinh ra|^Trở thành|^Tiến hóa|^Kết duyên/i.test(m.text));
-    const moment=significant[significant.length-1];
+    const moment=storyMoments.at(-1)||significant.at(-1);
     if(moment && highlights.length<3)add('Một bước ngoặt được ghi lại',`Năm ${number(moment.age)} tuổi: ${sentence(moment.text)} Khoảnh khắc này còn được lưu lại trong biên niên của cuộc đời bạn.`);
     const descendants=(c.children||[]).length;
     const spouses=[c.spouse,...(c.familyHistory||[]).filter(p=>p.relation==='spouse')].filter(Boolean);
@@ -41,8 +79,7 @@
     if(highlights.length<3)add('Một kiếp sống đã đi qua',`Cuộc đời khép lại ở tuổi ${number(age)}${age<1?' — khi hành trình còn rất ngắn':''}. ${clean(c.cause)?sentence(c.cause):'Những gì đã trải qua được giữ lại trong biên niên của kiếp sống này.'}`);
     const stats=Object.entries(STAT).map(([id,label])=>({id,label,value:Number(c.stats?.[id])||0})).sort((a,b)=>b.value-a.value);
     if(highlights.length<3)add('Dấu ấn riêng của kiếp sống',`${stats[0].label} được ghi nhận ở mức ${number(stats[0].value)} khi cuộc đời khép lại. Hạnh phúc lúc cuối đời là ${number(c.bars?.joy)}/100, cùng ${number(c.bars?.wealth)} tài sản còn lại.`);
-    const unique=moments.filter((m,i,a)=>a.findIndex(x=>x.age===m.age&&x.text===m.text)===i);
-    const selected=unique.length<=3?unique:[unique[0],unique[Math.floor((unique.length-1)/2)],unique[unique.length-1]];
+    const selected=lifeTimeline(moments,data,c,storyMoments);
     const timeline=selected.length?selected:[{age:0,text:'Khởi đầu: '+(clean(c.origin?.name)||clean(race.name))},{age,text:clean(c.cause)||'Cuộc đời khép lại.'}];
     const motif=RACE_MOTIFS[race.id]||'star';
     return {name:clean(c.name),race:[clean(race.name),clean(c.subtypeName),clean(c.form)].filter(Boolean).join(' · '),raceId:race.id,motif,age,origin:clean(c.origin?.name)||'Chưa rõ',job:job?job.name:'Chưa có chức nghiệp',jobRank:job?.rankName||'',rating:k.rating||{grade:'C',title:'Một kiếp sống'},highlights:highlights.slice(0,3),timeline,imprint:[...stats.slice(0,2).map(s=>`${s.label} ${number(s.value)}`),`Danh vọng ${number(Math.max(c.fame||0,c.famePeak||0))}`,`Tài sản ${number(c.bars?.wealth)}`],epitaph:clean(k.epitaph),cause:clean(c.cause||k.cause)};
